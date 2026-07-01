@@ -1,0 +1,2742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Earthwide Scientific Conferences</title>
+<meta name="description" content="Global Platform for Scientific Research & Academic Collaboration. International conferences, webinars, and scientific networking.">
+<meta name="keywords" content="International Scientific Conferences, Medical Conferences 2027, Engineering Conferences 2027, Cancer Research Conferences, Global Science Webinars">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* === RESET & BASE === */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --navy: #0a1628;
+  --navy-light: #121f36;
+  --teal: #0d7377;
+  --teal-light: #10a3a8;
+  --gold: #c9a84c;
+  --gold-light: #e0c76e;
+  --cream: #f5f0e8;
+  --cream-dark: #e8e0d2;
+  --white: #ffffff;
+  --text-dark: #1a1a2e;
+  --text-muted: #5a5a72;
+  --text-light: #8a8a9e;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'Outfit', system-ui, sans-serif;
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: var(--sans);
+  color: var(--text-dark);
+  background: var(--cream);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+img { max-width: 100%; display: block; }
+button { cursor: pointer; border: none; font-family: var(--sans); }
+h1, h2, h3, h4, h5 { font-family: var(--serif); font-weight: 500; line-height: 1.2; }
+
+/* === UTILITY === */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+.section-pad { padding: 6rem 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+
+/* === BUTTONS === */
+.btn {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.85rem 2rem; border-radius: 2px;
+  font-family: var(--sans); font-weight: 500; font-size: 0.9rem;
+  letter-spacing: 0.05em; text-transform: uppercase;
+  transition: all var(--transition); position: relative; overflow: hidden;
+}
+.btn-primary {
+  background: var(--teal); color: var(--white);
+}
+.btn-primary:hover { background: var(--teal-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(13,115,119,0.3); }
+.btn-outline {
+  background: transparent; color: var(--white);
+  border: 1.5px solid rgba(255,255,255,0.4);
+}
+.btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+.btn-gold {
+  background: var(--gold); color: var(--navy);
+}
+.btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,168,76,0.3); }
+.btn-dark {
+  background: var(--navy); color: var(--white);
+}
+.btn-dark:hover { background: var(--navy-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(10,22,40,0.3); }
+.btn-sm { padding: 0.6rem 1.4rem; font-size: 0.8rem; }
+
+/* === NAVIGATION === */
+#main-nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  padding: 1.2rem 0;
+  transition: all var(--transition);
+}
+#main-nav.scrolled {
+  background: rgba(10,22,40,0.97);
+  backdrop-filter: blur(12px);
+  padding: 0.8rem 0;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.15);
+}
+.nav-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  max-width: 1200px; margin: 0 auto; padding: 0 2rem;
+}
+.nav-logo {
+  display: flex; align-items: center;
+}
+.nav-logo img {
+  height: 48px; width: auto;
+  transition: transform var(--transition);
+}
+.nav-logo:hover img {
+  transform: scale(1.05);
+}
+.nav-links { display: flex; align-items: center; gap: 2rem; }
+.nav-links a {
+  color: rgba(255,255,255,0.75); font-size: 0.85rem; font-weight: 400;
+  letter-spacing: 0.04em; text-transform: uppercase;
+  transition: color var(--transition); position: relative;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -4px; left: 0;
+  width: 0; height: 1.5px; background: var(--gold);
+  transition: width var(--transition);
+}
+.nav-links a:hover, .nav-links a.active { color: var(--white); }
+.nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+.nav-cta { margin-left: 1rem; }
+.mobile-toggle {
+  display: none; flex-direction: column; gap: 5px;
+  background: none; padding: 4px;
+}
+.mobile-toggle span {
+  width: 24px; height: 1.5px; background: var(--white);
+  transition: all var(--transition);
+}
+.mobile-menu {
+  display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: var(--navy); z-index: 999;
+  flex-direction: column; align-items: center; justify-content: center; gap: 2rem;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  color: var(--white); font-size: 1.2rem; text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.mobile-close {
+  position: absolute; top: 1.5rem; right: 2rem;
+  background: none; color: var(--white); font-size: 1.8rem;
+}
+
+/* === HERO === */
+.hero {
+  min-height: 100vh; display: flex; align-items: center;
+  background: var(--navy);
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 70% 40%, rgba(13,115,119,0.15), transparent),
+    radial-gradient(ellipse 60% 50% at 20% 80%, rgba(201,168,76,0.08), transparent);
+}
+.hero-grid-bg {
+  position: absolute; inset: 0; opacity: 0.04;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+.hero-particles {
+  position: absolute; inset: 0; overflow: hidden;
+}
+.hero-particle {
+  position: absolute; width: 3px; height: 3px;
+  background: var(--gold); border-radius: 50%; opacity: 0;
+  animation: particleFloat 8s infinite ease-in-out;
+}
+@keyframes particleFloat {
+  0% { opacity: 0; transform: translateY(100vh) scale(0); }
+  20% { opacity: 0.6; }
+  80% { opacity: 0.6; }
+  100% { opacity: 0; transform: translateY(-20vh) scale(1); }
+}
+.hero-content {
+  position: relative; z-index: 2; max-width: 780px;
+  padding-top: 5rem;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.45rem 1.2rem; border: 1px solid rgba(201,168,76,0.3);
+  border-radius: 2px; margin-bottom: 2rem;
+  font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--gold); font-weight: 500;
+}
+.hero-badge .dot { width: 6px; height: 6px; background: var(--gold); border-radius: 50%; }
+.hero h1 {
+  font-size: clamp(2.8rem, 6vw, 4.5rem);
+  color: var(--white); font-weight: 300;
+  line-height: 1.1; margin-bottom: 1.5rem;
+}
+.hero h1 em {
+  font-style: italic; color: var(--gold); font-weight: 400;
+}
+.hero-sub {
+  font-size: 1.1rem; color: rgba(255,255,255,0.6);
+  max-width: 560px; line-height: 1.7; margin-bottom: 2.5rem;
+  font-weight: 300;
+}
+.hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+.hero-scroll {
+  position: absolute; bottom: 3rem; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  color: rgba(255,255,255,0.3); font-size: 0.7rem; text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+.hero-scroll .scroll-line {
+  width: 1px; height: 40px; background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: scrollPulse 2s infinite;
+}
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; } 50% { opacity: 1; }
+}
+
+/* === PAGE SECTIONS === */
+.section-header {
+  text-align: center; margin-bottom: 4rem;
+}
+.section-label {
+  display: inline-flex; align-items: center; gap: 0.75rem;
+  font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.15em;
+  color: var(--teal); font-weight: 600; margin-bottom: 1rem;
+}
+.section-label::before, .section-label::after {
+  content: ''; width: 30px; height: 1px; background: var(--teal); opacity: 0.4;
+}
+.section-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--navy); font-weight: 400;
+}
+.section-title em { font-style: italic; color: var(--teal); }
+.section-dark { background: var(--navy); }
+.section-dark .section-title { color: var(--white); }
+.section-dark .section-label { color: var(--gold); }
+.section-dark .section-label::before, .section-dark .section-label::after { background: var(--gold); }
+
+/* About Preview */
+.about-preview { background: var(--white); }
+.about-preview-inner {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+}
+.about-preview-text p {
+  font-size: 1.05rem; color: var(--text-muted); line-height: 1.8;
+  margin-bottom: 2rem;
+}
+.about-preview-visual {
+  position: relative; height: 400px;
+  background: var(--navy); border-radius: 2px; overflow: hidden;
+}
+.about-preview-visual::before {
+  content: ''; position: absolute; inset: 0;
+  background:
+    radial-gradient(circle at 30% 50%, rgba(13,115,119,0.3), transparent 60%),
+    radial-gradient(circle at 70% 30%, rgba(201,168,76,0.15), transparent 50%);
+}
+.about-visual-grid {
+  position: absolute; inset: 0; opacity: 0.06;
+  background-image:
+    linear-gradient(rgba(255,255,255,1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,1) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+.about-visual-text {
+  position: absolute; bottom: 2rem; left: 2rem; right: 2rem;
+  font-family: var(--serif); font-size: 1.6rem; color: rgba(255,255,255,0.15);
+  font-style: italic; line-height: 1.4;
+}
+
+/* Why Choose Us */
+.why-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem;
+}
+.why-card {
+  padding: 2.5rem 2rem; background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08); border-radius: 2px;
+  transition: all var(--transition);
+}
+.why-card:hover {
+  background: rgba(255,255,255,0.08);
+  border-color: rgba(201,168,76,0.3);
+  transform: translateY(-4px);
+}
+.why-card-num {
+  font-family: var(--serif); font-size: 2.5rem; font-weight: 300;
+  color: var(--gold); opacity: 0.4; margin-bottom: 1rem;
+}
+.why-card h4 {
+  font-size: 1.15rem; color: var(--white); margin-bottom: 0.75rem; font-weight: 500;
+}
+.why-card p {
+  font-size: 0.9rem; color: rgba(255,255,255,0.5); line-height: 1.6;
+}
+
+/* CTA Section */
+.cta-section {
+  background: var(--teal); position: relative; overflow: hidden;
+  text-align: center;
+}
+.cta-section::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, rgba(255,255,255,0.08), transparent 70%);
+}
+.cta-section h2 {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  color: var(--white); margin-bottom: 1.5rem; position: relative;
+}
+.cta-section p {
+  color: rgba(255,255,255,0.7); max-width: 560px; margin: 0 auto 2.5rem;
+  font-size: 1.05rem; line-height: 1.7; position: relative;
+}
+
+/* === CONFERENCE CARDS === */
+.conf-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1.5rem;
+}
+.conf-card {
+  background: var(--white); border: 1px solid rgba(0,0,0,0.06);
+  border-radius: 2px; overflow: hidden;
+  transition: all var(--transition);
+  display: flex; flex-direction: column;
+}
+.conf-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(10,22,40,0.1);
+  border-color: var(--teal);
+}
+.conf-card-top {
+  padding: 0.4rem 1.5rem; background: var(--navy);
+  font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--gold); font-weight: 500;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.conf-card-body { padding: 2rem 1.5rem; flex: 1; }
+.conf-card-body h3 {
+  font-size: 1.25rem; color: var(--navy); margin-bottom: 1rem;
+  line-height: 1.3; font-weight: 500;
+}
+.conf-meta {
+  display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.5rem;
+}
+.conf-meta span {
+  display: flex; align-items: center; gap: 0.5rem;
+  font-size: 0.85rem; color: var(--text-muted);
+}
+.conf-meta .icon { color: var(--teal); font-size: 0.9rem; width: 18px; text-align: center; }
+.conf-card-actions {
+  padding: 1.2rem 1.5rem; border-top: 1px solid rgba(0,0,0,0.05);
+  display: flex; gap: 0.75rem;
+}
+
+/* Filter Bar */
+.filter-bar {
+  display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center;
+  margin-bottom: 3rem;
+}
+.filter-btn {
+  padding: 0.55rem 1.4rem; background: transparent;
+  border: 1px solid rgba(10,22,40,0.15); border-radius: 2px;
+  font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--text-muted); transition: all var(--transition);
+}
+.filter-btn:hover, .filter-btn.active {
+  background: var(--navy); color: var(--white); border-color: var(--navy);
+}
+
+/* Category Tabs */
+.cat-tabs {
+  display: flex; justify-content: center; gap: 0; margin-bottom: 2.5rem;
+  border-bottom: 1px solid rgba(10,22,40,0.1);
+}
+.cat-tab {
+  padding: 1rem 2rem; background: none;
+  font-family: var(--sans); font-size: 0.85rem; font-weight: 500;
+  text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--text-muted); border-bottom: 2px solid transparent;
+  transition: all var(--transition); margin-bottom: -1px;
+}
+.cat-tab:hover { color: var(--navy); }
+.cat-tab.active { color: var(--teal); border-bottom-color: var(--teal); }
+
+/* === WEBINAR CARDS === */
+.web-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1.5rem;
+}
+.web-card {
+  background: var(--white); border: 1px solid rgba(0,0,0,0.06);
+  border-radius: 2px; overflow: hidden; transition: all var(--transition);
+}
+.web-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(10,22,40,0.1);
+}
+.web-card-accent {
+  height: 4px; background: linear-gradient(90deg, var(--teal), var(--gold));
+}
+.web-card-body { padding: 2rem 1.5rem; }
+.web-card-body h3 {
+  font-size: 1.2rem; color: var(--navy); margin-bottom: 0.5rem; font-weight: 500;
+}
+.web-card-speaker {
+  font-size: 0.85rem; color: var(--teal); margin-bottom: 1rem; font-style: italic;
+}
+.web-card-date {
+  font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.web-features {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;
+  margin-top: 1.5rem; padding-top: 1.5rem;
+  border-top: 1px solid rgba(0,0,0,0.06);
+}
+.web-feature {
+  display: flex; align-items: center; gap: 0.4rem;
+  font-size: 0.78rem; color: var(--text-muted);
+}
+.web-feature .check { color: var(--teal); font-weight: 700; }
+
+/* === FAQ === */
+.faq-list { max-width: 760px; margin: 0 auto; }
+.faq-item {
+  border-bottom: 1px solid rgba(10,22,40,0.1);
+}
+.faq-question {
+  width: 100%; padding: 1.5rem 0; background: none;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  font-family: var(--serif); font-size: 1.15rem; color: var(--navy);
+  text-align: left; font-weight: 500;
+  transition: color var(--transition);
+}
+.faq-question:hover { color: var(--teal); }
+.faq-icon {
+  width: 28px; height: 28px; border-radius: 50%;
+  border: 1px solid rgba(10,22,40,0.15);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; color: var(--teal); flex-shrink: 0;
+  transition: all var(--transition);
+}
+.faq-item.open .faq-icon {
+  background: var(--teal); color: var(--white); border-color: var(--teal);
+  transform: rotate(45deg);
+}
+.faq-answer {
+  max-height: 0; overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.4s ease;
+}
+.faq-item.open .faq-answer { max-height: 300px; }
+.faq-answer p {
+  padding-bottom: 1.5rem;
+  font-size: 0.95rem; color: var(--text-muted); line-height: 1.7;
+}
+
+/* === CONTACT === */
+.contact-grid {
+  display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 4rem;
+}
+.contact-form { display: flex; flex-direction: column; gap: 1.5rem; }
+.form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+.form-group label {
+  font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--text-muted); font-weight: 500;
+}
+.form-group input, .form-group textarea {
+  padding: 0.9rem 1rem; border: 1px solid rgba(10,22,40,0.12);
+  border-radius: 2px; font-family: var(--sans); font-size: 0.95rem;
+  background: var(--white); color: var(--text-dark);
+  transition: border-color var(--transition);
+}
+.form-group input:focus, .form-group textarea:focus {
+  outline: none; border-color: var(--teal);
+}
+.form-group textarea { resize: vertical; min-height: 140px; }
+.contact-info { padding-top: 0.5rem; }
+.contact-info h3 {
+  font-size: 1.5rem; color: var(--navy); margin-bottom: 1.5rem;
+}
+.contact-detail {
+  display: flex; align-items: flex-start; gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.contact-detail-icon {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--navy); color: var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.9rem; flex-shrink: 0;
+}
+.contact-detail-text h4 {
+  font-family: var(--sans); font-size: 0.8rem; text-transform: uppercase;
+  letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 0.3rem;
+  font-weight: 500;
+}
+.contact-detail-text p { font-size: 0.95rem; color: var(--navy); }
+.social-links {
+  display: flex; gap: 0.75rem; margin-top: 2.5rem;
+}
+.social-link {
+  width: 40px; height: 40px; border-radius: 50%;
+  border: 1px solid rgba(10,22,40,0.12);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.85rem; color: var(--navy);
+  transition: all var(--transition);
+}
+.social-link:hover {
+  background: var(--navy); color: var(--white); border-color: var(--navy);
+}
+
+/* === FOOTER === */
+#main-footer {
+  background: var(--navy); padding: 4rem 0 2rem; color: rgba(255,255,255,0.5);
+}
+.footer-inner {
+  display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 3rem;
+  padding-bottom: 3rem; border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.footer-brand h3 {
+  font-size: 1.3rem; color: var(--white); margin-bottom: 1rem;
+}
+.footer-brand p { font-size: 0.9rem; line-height: 1.7; max-width: 280px; }
+.footer-col h4 {
+  font-family: var(--sans); font-size: 0.8rem; text-transform: uppercase;
+  letter-spacing: 0.1em; color: var(--gold); margin-bottom: 1.2rem; font-weight: 600;
+}
+.footer-col a {
+  display: block; font-size: 0.88rem; color: rgba(255,255,255,0.5);
+  padding: 0.3rem 0; transition: color var(--transition);
+}
+.footer-col a:hover { color: var(--white); }
+.footer-bottom {
+  padding-top: 2rem;
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 0.8rem;
+}
+
+/* === ANIMATIONS === */
+.reveal {
+  opacity: 0; transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+.reveal-delay-5 { transition-delay: 0.5s; }
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-content > * {
+  opacity: 0; animation: fadeInUp 0.8s ease forwards;
+}
+.hero-content > *:nth-child(1) { animation-delay: 0.2s; }
+.hero-content > *:nth-child(2) { animation-delay: 0.4s; }
+.hero-content > *:nth-child(3) { animation-delay: 0.6s; }
+.hero-content > *:nth-child(4) { animation-delay: 0.8s; }
+
+/* Page transition */
+.page-enter { animation: pageIn 0.5s ease forwards; }
+@keyframes pageIn {
+  from { opacity: 0; } to { opacity: 1; }
+}
+
+/* === REGISTRATION === */
+.reg-section { margin-bottom: 3rem; }
+.reg-section-header {
+  background: var(--teal); padding: 1rem 1.5rem;
+  display: flex; align-items: center; gap: 0.75rem;
+}
+.reg-section-header h3 {
+  font-family: var(--sans); font-size: 0.85rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.1em; color: var(--white);
+}
+.reg-section-header .section-icon {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: rgba(255,255,255,0.15); color: var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.85rem;
+}
+.reg-table-wrap { overflow-x: auto; }
+.reg-table {
+  width: 100%; border-collapse: collapse;
+  background: var(--white); border: 1px solid rgba(10,22,40,0.08);
+}
+.reg-table thead th {
+  background: var(--navy); color: var(--white);
+  padding: 1rem 1.2rem; text-align: center;
+  font-family: var(--sans); font-size: 0.72rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.06em; line-height: 1.4;
+}
+.reg-table thead th:first-child { text-align: left; min-width: 200px; }
+.reg-table tbody td {
+  padding: 0.9rem 1.2rem; border-bottom: 1px solid rgba(10,22,40,0.06);
+  text-align: center; font-size: 0.95rem; color: var(--text-dark);
+  cursor: pointer; transition: background var(--transition);
+}
+.reg-table tbody td:first-child { text-align: left; cursor: default; }
+.reg-table tbody tr:last-child td { border-bottom: none; }
+.reg-table tbody tr:hover td { background: rgba(13,115,119,0.04); }
+.reg-table tbody tr.row-selected td { background: rgba(13,115,119,0.08); }
+
+/* Radio button styling */
+.reg-radio {
+  appearance: none; -webkit-appearance: none;
+  width: 20px; height: 20px; border: 2px solid rgba(10,22,40,0.2);
+  border-radius: 50%; cursor: pointer; position: relative;
+  transition: all var(--transition); vertical-align: middle;
+  display: inline-block;
+}
+.reg-radio:hover { border-color: var(--teal); }
+.reg-radio:checked {
+  border-color: var(--teal); background: var(--teal);
+  box-shadow: inset 0 0 0 3px var(--white);
+}
+.reg-radio:checked + .price-label { color: var(--teal); font-weight: 600; }
+.price-label {
+  display: inline-block; margin-left: 0.5rem;
+  font-weight: 500; color: var(--text-dark);
+  transition: color var(--transition);
+}
+.type-label {
+  font-weight: 500; color: var(--navy); font-size: 0.9rem;
+  text-transform: uppercase; letter-spacing: 0.03em;
+}
+
+/* Sponsor row special */
+.sponsor-options {
+  display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center;
+  padding: 0.5rem 0;
+}
+.sponsor-option {
+  display: flex; align-items: center; gap: 0.4rem;
+  padding: 0.5rem 1rem; border: 1px solid rgba(10,22,40,0.1);
+  border-radius: 2px; cursor: pointer; transition: all var(--transition);
+}
+.sponsor-option:hover { border-color: var(--teal); }
+.sponsor-option.selected {
+  border-color: var(--teal); background: rgba(13,115,119,0.06);
+}
+.sponsor-option .tier-name {
+  font-size: 0.8rem; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.04em; color: var(--navy);
+}
+.sponsor-option .tier-price {
+  font-size: 0.85rem; font-weight: 600; color: var(--teal);
+}
+
+/* Accommodation table */
+.accom-table {
+  width: 100%; border-collapse: collapse;
+  background: var(--white); border: 1px solid rgba(10,22,40,0.08);
+}
+.accom-table thead th {
+  background: var(--navy); color: var(--white);
+  padding: 1rem 1.2rem; text-align: center;
+  font-family: var(--sans); font-size: 0.75rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.06em;
+}
+.accom-table thead th:first-child { text-align: left; }
+.accom-table tbody td {
+  padding: 0.9rem 1.2rem; border-bottom: 1px solid rgba(10,22,40,0.06);
+  text-align: center; cursor: pointer; transition: background var(--transition);
+}
+.accom-table tbody td:first-child { text-align: left; cursor: default; }
+.accom-table tbody tr:last-child td { border-bottom: none; }
+.accom-table tbody tr:hover td { background: rgba(13,115,119,0.04); }
+.accom-table tbody tr.row-selected td { background: rgba(13,115,119,0.08); }
+
+/* Summary Panel */
+.reg-summary {
+  background: var(--navy); border-radius: 2px; padding: 2rem;
+  margin-top: 2rem; color: var(--white);
+}
+.reg-summary h3 {
+  font-size: 1.3rem; margin-bottom: 1.5rem; color: var(--white);
+  padding-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.summary-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0.75rem 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.summary-row:last-of-type { border-bottom: none; }
+.summary-label { font-size: 0.9rem; color: rgba(255,255,255,0.6); }
+.summary-value { font-size: 1rem; font-weight: 600; color: var(--gold); }
+.summary-total {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.2rem 0 0; margin-top: 0.5rem;
+  border-top: 2px solid var(--gold);
+}
+.summary-total .summary-label {
+  font-size: 1rem; color: var(--white); font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.06em;
+}
+.summary-total .summary-value {
+  font-size: 1.6rem; color: var(--gold); font-weight: 700;
+}
+.summary-empty {
+  text-align: center; padding: 2rem;
+  color: rgba(255,255,255,0.4); font-size: 0.9rem;
+}
+.summary-note {
+  font-size: 0.78rem; color: rgba(255,255,255,0.4);
+  margin-top: 1rem; line-height: 1.5;
+}
+.summary-note a { color: var(--gold); text-decoration: underline; }
+
+.reg-submit-area {
+  text-align: center; margin-top: 2.5rem;
+}
+.reg-submit-btn {
+  padding: 1rem 3rem; background: var(--teal); color: var(--white);
+  font-size: 1rem; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.08em; border-radius: 2px; border: none;
+  cursor: pointer; transition: all var(--transition);
+  font-family: var(--sans);
+}
+.reg-submit-btn:hover {
+  background: var(--teal-light); transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(13,115,119,0.3);
+}
+.reg-submit-btn:disabled {
+  opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none;
+}
+.reg-terms {
+  font-size: 0.8rem; color: var(--text-muted); margin-top: 1rem;
+  line-height: 1.6;
+}
+.reg-terms a { color: var(--teal); text-decoration: underline; }
+
+/* Conference Selector */
+.conf-selector {
+  background: var(--white); border: 1px solid rgba(10,22,40,0.08);
+  padding: 2rem; margin-bottom: 2rem;
+}
+.conf-selector label {
+  display: block; font-size: 0.85rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--navy); margin-bottom: 0.75rem;
+}
+.conf-selector select {
+  width: 100%; padding: 0.9rem 1rem; border: 1px solid rgba(10,22,40,0.15);
+  border-radius: 2px; font-family: var(--sans); font-size: 0.95rem;
+  background: var(--white); color: var(--text-dark);
+  cursor: pointer; transition: border-color var(--transition);
+}
+.conf-selector select:focus {
+  outline: none; border-color: var(--teal);
+}
+.conf-selector .conf-info {
+  margin-top: 1rem; padding: 1rem; background: rgba(13,115,119,0.05);
+  border-left: 3px solid var(--teal); font-size: 0.9rem; color: var(--text-muted);
+}
+
+/* Legal Pages */
+.legal-content {
+  max-width: 800px; margin: 0 auto;
+  background: var(--white); padding: 3rem;
+  border: 1px solid rgba(10,22,40,0.08); border-radius: 2px;
+}
+.legal-content h2 {
+  font-size: 1.8rem; color: var(--navy); margin-bottom: 1.5rem;
+  padding-bottom: 1rem; border-bottom: 2px solid var(--teal);
+}
+.legal-content h3 {
+  font-size: 1.3rem; color: var(--navy); margin-top: 2rem; margin-bottom: 1rem;
+}
+.legal-content p {
+  font-size: 0.95rem; color: var(--text-muted); line-height: 1.8;
+  margin-bottom: 1rem;
+}
+.legal-content ul {
+  margin-left: 1.5rem; margin-bottom: 1rem;
+}
+.legal-content ul li {
+  font-size: 0.95rem; color: var(--text-muted); line-height: 1.8;
+  margin-bottom: 0.5rem; list-style: disc;
+}
+.legal-content .last-updated {
+  font-size: 0.85rem; color: var(--text-light); font-style: italic;
+  margin-bottom: 2rem;
+}
+
+/* === CONFERENCE DETAIL === */
+.conf-detail-hero {
+  background: var(--navy); padding: 10rem 0 4rem; position: relative; overflow: hidden;
+}
+.conf-detail-hero::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 70% 50%, rgba(13,115,119,0.15), transparent 60%);
+}
+.conf-detail-hero .container { position: relative; z-index: 2; }
+.conf-detail-badge {
+  display: inline-block; padding: 0.4rem 1rem; background: rgba(201,168,76,0.15);
+  border: 1px solid rgba(201,168,76,0.3); border-radius: 2px;
+  font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--gold); font-weight: 600; margin-bottom: 1.5rem;
+}
+.conf-detail-hero h1 {
+  font-size: clamp(2rem, 4vw, 3rem); color: var(--white); margin-bottom: 1.5rem;
+  max-width: 800px; font-weight: 400;
+}
+.conf-detail-meta {
+  display: flex; gap: 2rem; flex-wrap: wrap; margin-bottom: 2rem;
+}
+.conf-detail-meta-item {
+  display: flex; align-items: center; gap: 0.5rem;
+  color: rgba(255,255,255,0.7); font-size: 0.95rem;
+}
+.conf-detail-meta-item .icon { color: var(--gold); }
+
+/* Conference Sub-Navigation */
+.conf-subnav {
+  background: var(--white); border-bottom: 1px solid rgba(10,22,40,0.08);
+  position: sticky; top: 70px; z-index: 100;
+}
+.conf-subnav-inner {
+  display: flex; gap: 0; overflow-x: auto; scrollbar-width: none;
+}
+.conf-subnav-inner::-webkit-scrollbar { display: none; }
+.conf-subnav-link {
+  padding: 1rem 1.5rem; font-size: 0.85rem; font-weight: 500;
+  text-transform: uppercase; letter-spacing: 0.04em;
+  color: var(--text-muted); white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: all var(--transition);
+}
+.conf-subnav-link:hover { color: var(--navy); }
+.conf-subnav-link.active {
+  color: var(--teal); border-bottom-color: var(--teal);
+}
+
+/* Conference Sections */
+.conf-section {
+  padding: 4rem 0;
+}
+.conf-section:nth-child(even) { background: var(--white); }
+.conf-section h2 {
+  font-size: 2rem; color: var(--navy); margin-bottom: 1rem;
+}
+.conf-section h3 {
+  font-size: 1.4rem; color: var(--navy); margin-top: 2rem; margin-bottom: 1rem;
+}
+.conf-section p {
+  font-size: 1rem; color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem;
+}
+
+/* Committee Grid */
+.committee-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 2rem;
+  margin-top: 2rem;
+}
+.committee-card {
+  background: var(--white); border: 1px solid rgba(10,22,40,0.08);
+  padding: 2rem; text-align: center; border-radius: 2px;
+  transition: all var(--transition);
+}
+.committee-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(10,22,40,0.1);
+}
+.committee-avatar {
+  width: 80px; height: 80px; border-radius: 50%;
+  background: var(--navy); margin: 0 auto 1rem;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.8rem; color: var(--gold); font-family: var(--serif);
+}
+.committee-card h4 {
+  font-size: 1.1rem; color: var(--navy); margin-bottom: 0.3rem;
+}
+.committee-card .role {
+  font-size: 0.85rem; color: var(--teal); margin-bottom: 0.5rem;
+}
+.committee-card .org {
+  font-size: 0.8rem; color: var(--text-muted);
+}
+
+/* Speaker Cards */
+.speaker-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2rem;
+  margin-top: 2rem;
+}
+.speaker-card {
+  background: var(--white); border: 1px solid rgba(10,22,40,0.08);
+  border-radius: 2px; overflow: hidden; transition: all var(--transition);
+}
+.speaker-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(10,22,40,0.1);
+}
+.speaker-img {
+  height: 200px; background: var(--navy);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 3rem; color: var(--gold); font-family: var(--serif);
+}
+.speaker-info { padding: 1.5rem; }
+.speaker-info h4 { font-size: 1.2rem; color: var(--navy); margin-bottom: 0.3rem; }
+.speaker-info .title { font-size: 0.85rem; color: var(--teal); margin-bottom: 0.5rem; }
+.speaker-info .topic {
+  font-size: 0.9rem; color: var(--text-muted); font-style: italic;
+  padding-top: 0.75rem; border-top: 1px solid rgba(10,22,40,0.06);
+}
+
+/* Abstract Form */
+.abstract-form {
+  max-width: 700px; margin: 2rem auto;
+  background: var(--white); padding: 2.5rem;
+  border: 1px solid rgba(10,22,40,0.08); border-radius: 2px;
+}
+.abstract-form .form-group { margin-bottom: 1.5rem; }
+.abstract-form label {
+  display: block; font-size: 0.85rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.04em;
+  color: var(--navy); margin-bottom: 0.5rem;
+}
+.abstract-form input, .abstract-form textarea, .abstract-form select {
+  width: 100%; padding: 0.8rem 1rem; border: 1px solid rgba(10,22,40,0.12);
+  border-radius: 2px; font-family: var(--sans); font-size: 0.95rem;
+}
+.abstract-form textarea { min-height: 150px; resize: vertical; }
+
+/* Venue Info */
+.venue-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 2rem;
+}
+.venue-map {
+  background: var(--navy); height: 300px; border-radius: 2px;
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(255,255,255,0.3); font-size: 0.9rem;
+}
+.venue-details h4 {
+  font-family: var(--sans); font-size: 0.9rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--teal); margin-bottom: 0.5rem; margin-top: 1.5rem;
+}
+.venue-details p { font-size: 0.95rem; color: var(--text-muted); line-height: 1.7; }
+
+/* Important Dates */
+.dates-list {
+  max-width: 600px; margin: 2rem auto;
+}
+.date-item {
+  display: flex; gap: 1.5rem; padding: 1.2rem 0;
+  border-bottom: 1px solid rgba(10,22,40,0.08);
+}
+.date-item:last-child { border-bottom: none; }
+.date-badge {
+  flex-shrink: 0; width: 80px; text-align: center;
+  padding: 0.5rem; background: var(--teal); color: var(--white);
+  border-radius: 2px;
+}
+.date-badge .month {
+  font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em;
+  font-weight: 600;
+}
+.date-badge .day {
+  font-size: 1.4rem; font-weight: 700; line-height: 1;
+}
+.date-content h4 {
+  font-family: var(--sans); font-size: 1rem; font-weight: 600;
+  color: var(--navy); margin-bottom: 0.3rem;
+}
+.date-content p { font-size: 0.9rem; color: var(--text-muted); }
+
+/* === PAYMENT PAGE === */
+.payment-page { padding-top: 8rem; }
+.payment-container {
+  max-width: 800px; margin: 0 auto;
+  background: var(--white); padding: 3rem;
+  border: 1px solid rgba(10,22,40,0.08); border-radius: 2px;
+}
+.payment-header {
+  text-align: center; margin-bottom: 2.5rem;
+  padding-bottom: 2rem; border-bottom: 1px solid rgba(10,22,40,0.08);
+}
+.payment-header h2 {
+  font-size: 1.8rem; color: var(--navy); margin-bottom: 0.5rem;
+}
+.payment-header p { color: var(--text-muted); }
+.payment-summary {
+  background: var(--cream); padding: 1.5rem; margin-bottom: 2rem;
+  border-radius: 2px;
+}
+.payment-summary-row {
+  display: flex; justify-content: space-between; padding: 0.5rem 0;
+  font-size: 0.95rem;
+}
+.payment-summary-row.total {
+  border-top: 2px solid var(--teal); margin-top: 0.5rem; padding-top: 1rem;
+  font-size: 1.1rem; font-weight: 700; color: var(--navy);
+}
+.payment-form .form-row {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+}
+.payment-form .form-group { margin-bottom: 1.5rem; }
+.payment-form label {
+  display: block; font-size: 0.85rem; font-weight: 600;
+  color: var(--navy); margin-bottom: 0.5rem;
+}
+.payment-form input {
+  width: 100%; padding: 0.8rem 1rem; border: 1px solid rgba(10,22,40,0.12);
+  border-radius: 2px; font-family: var(--sans); font-size: 0.95rem;
+}
+.payment-form input:focus { outline: none; border-color: var(--teal); }
+.payment-submit {
+  width: 100%; padding: 1rem; background: var(--teal); color: var(--white);
+  font-size: 1rem; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.06em; border: none; border-radius: 2px;
+  cursor: pointer; transition: all var(--transition);
+  margin-top: 1rem;
+}
+.payment-submit:hover {
+  background: var(--teal-light);
+  box-shadow: 0 8px 24px rgba(13,115,119,0.3);
+}
+.payment-secure {
+  text-align: center; margin-top: 1.5rem;
+  font-size: 0.8rem; color: var(--text-muted);
+}
+.payment-secure span { color: var(--teal); }
+
+/* === RESPONSIVE === */
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .mobile-toggle { display: flex; }
+  .about-preview-inner { grid-template-columns: 1fr; }
+  .about-preview-visual { height: 280px; }
+  .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+  .conf-grid, .web-grid { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 2.4rem; }
+  .section-pad { padding: 4rem 0; }
+  .sponsor-options { flex-direction: column; align-items: stretch; }
+  .sponsor-option { justify-content: space-between; }
+  .venue-grid { grid-template-columns: 1fr; }
+  .committee-grid, .speaker-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+  .payment-form .form-row { grid-template-columns: 1fr; }
+  .payment-container { padding: 2rem; }
+}
+@media (max-width: 600px) {
+  .footer-inner { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+  .hero-btns { flex-direction: column; }
+  .hero-btns .btn { text-align: center; justify-content: center; }
+  .why-grid { grid-template-columns: 1fr; }
+  .cat-tabs { flex-wrap: wrap; }
+  .cat-tab { padding: 0.7rem 1.2rem; }
+  .reg-table thead th, .accom-table thead th { font-size: 0.65rem; padding: 0.7rem 0.6rem; }
+  .reg-table tbody td, .accom-table tbody td { padding: 0.7rem 0.6rem; font-size: 0.85rem; }
+  .type-label { font-size: 0.8rem; }
+  .price-label { font-size: 0.85rem; margin-left: 0.3rem; }
+  .reg-radio { width: 18px; height: 18px; }
+  .reg-summary { padding: 1.5rem; }
+  .conf-subnav-link { padding: 0.8rem 1rem; font-size: 0.75rem; }
+  .conf-detail-meta { flex-direction: column; gap: 0.75rem; }
+  .date-item { flex-direction: column; gap: 0.75rem; }
+  .date-badge { width: auto; display: flex; gap: 0.5rem; align-items: center; padding: 0.5rem 1rem; }
+  .committee-grid, .speaker-grid { grid-template-columns: 1fr; }
+  .abstract-form { padding: 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav id="main-nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo" onclick="navigate('home');return false;">
+      <img src="logo.png" alt="Earthwide Scientific Conferences">
+    </a>
+    <div class="nav-links">
+      <a href="#" data-page="home" onclick="navigate('home');return false;">Home</a>
+      <a href="#" data-page="about" onclick="navigate('about');return false;">About</a>
+      <a href="#" data-page="conferences" onclick="navigate('conferences');return false;">Conferences</a>
+      <a href="#" data-page="webinars" onclick="navigate('webinars');return false;">Webinars</a>
+      <a href="#" data-page="faq" onclick="navigate('faq');return false;">FAQ</a>
+      <a href="#" data-page="contact" onclick="navigate('contact');return false;">Contact</a>
+      <a href="#" data-page="registration" onclick="navigate('registration');return false;">Registration</a>
+      <a href="#" class="btn btn-gold btn-sm nav-cta" onclick="navigate('registration');return false;">Register</a>
+    </div>
+    <button class="mobile-toggle" onclick="toggleMobile()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="toggleMobile()">&times;</button>
+  <a href="#" onclick="navigate('home');toggleMobile();return false;">Home</a>
+  <a href="#" onclick="navigate('about');toggleMobile();return false;">About</a>
+  <a href="#" onclick="navigate('conferences');toggleMobile();return false;">Conferences</a>
+  <a href="#" onclick="navigate('webinars');toggleMobile();return false;">Webinars</a>
+  <a href="#" onclick="navigate('faq');toggleMobile();return false;">FAQ</a>
+  <a href="#" onclick="navigate('contact');toggleMobile();return false;">Contact</a>
+  <a href="#" onclick="navigate('registration');toggleMobile();return false;">Registration</a>
+  <a href="#" class="btn btn-gold" onclick="navigate('registration');toggleMobile();return false;">Register Now</a>
+</div>
+
+<!-- Page Container -->
+<main id="app">
+  <!-- Pages rendered by JS -->
+</main>
+
+<!-- Footer -->
+<footer id="main-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="logo.png" alt="Earthwide Scientific Conferences" style="height:60px;width:auto;margin-bottom:1rem;">
+        <p>Advancing scientific research, innovation, and academic excellence through international collaboration.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="#" onclick="navigate('home');return false;">Home</a>
+        <a href="#" onclick="navigate('about');return false;">About Us</a>
+        <a href="#" onclick="navigate('conferences');return false;">Conferences</a>
+        <a href="#" onclick="navigate('webinars');return false;">Webinars</a>
+      </div>
+      <div class="footer-col">
+        <h4>Conferences</h4>
+        <a href="#" onclick="navigate('conferences');return false;">Medical</a>
+        <a href="#" onclick="navigate('conferences');return false;">Engineering</a>
+        <a href="#" onclick="navigate('conferences');return false;">Upcoming</a>
+        <a href="#" onclick="navigate('faq');return false;">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="#" onclick="navigate('terms');return false;">Terms & Conditions</a>
+        <a href="#" onclick="navigate('privacy');return false;">Privacy Policy</a>
+        <a href="#" onclick="navigate('registration');return false;">Registration</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="mailto:info@earthwideconferences.com">info@earthwideconferences.com</a>
+        <a href="#">+1 XXX XXX XXXX</a>
+        <a href="#">LinkedIn</a>
+        <a href="#">Twitter / X</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2027 Earthwide Scientific Conferences. All rights reserved.</span>
+      <span>
+        <a href="#" onclick="navigate('terms');return false;" style="color:rgba(255,255,255,0.5);text-decoration:underline;margin-right:1rem;">Terms</a>
+        <a href="#" onclick="navigate('privacy');return false;" style="color:rgba(255,255,255,0.5);text-decoration:underline;">Privacy</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// === PAGE ROUTING ===
+let currentPage = 'home';
+
+function navigate(page) {
+  currentPage = page;
+  const app = document.getElementById('app');
+  app.innerHTML = '<div class="page-enter">' + pages[page]() + '</div>';
+  // Update nav active state
+  document.querySelectorAll('.nav-links a[data-page]').forEach(a => {
+    a.classList.toggle('active', a.dataset.page === page);
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  // Re-observe reveals
+  setTimeout(initReveal, 100);
+  // Re-attach page-specific listeners
+  if (page === 'faq') initFAQ();
+  if (page === 'registration') initRegistrationForm();
+  // Update URL hash
+  history.pushState(null, '', '#' + page);
+}
+
+function toggleMobile() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// Scroll handler for nav
+window.addEventListener('scroll', () => {
+  document.getElementById('main-nav').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// Handle back/forward
+window.addEventListener('popstate', () => {
+  const hash = location.hash.replace('#','') || 'home';
+  if (pages[hash]) navigate(hash);
+});
+
+// Reveal on scroll
+function initReveal() {
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+}
+
+// === PAGE TEMPLATES ===
+const pages = {};
+
+// --- HOME PAGE ---
+pages.home = function() {
+  return `
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-grid-bg"></div>
+    <div class="hero-particles">
+      ${Array.from({length:12}, (_,i) => `<div class="hero-particle" style="left:${8+i*8}%;animation-delay:${i*0.6}s;"></div>`).join('')}
+    </div>
+    <div class="container hero-content">
+      <div class="hero-badge"><span class="dot"></span> Global Scientific Platform</div>
+      <h1>Earthwide<br>Scientific <em>Conferences</em></h1>
+      <p class="hero-sub">Connecting researchers, academicians, healthcare professionals, scientists, and engineers worldwide through international conferences, webinars, and scientific networking opportunities.</p>
+      <div class="hero-btns">
+        <a href="#" class="btn btn-primary" onclick="navigate('conferences');return false;">View Conferences</a>
+        <a href="#" class="btn btn-outline" onclick="navigate('contact');return false;">Register Now</a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- About Preview -->
+  <section class="about-preview section-pad">
+    <div class="container">
+      <div class="about-preview-inner">
+        <div class="about-preview-text reveal">
+          <div class="section-label">About Us</div>
+          <h2 class="section-title" style="text-align:left;margin-bottom:1.5rem;">Advancing Science,<br><em>Connecting Minds</em></h2>
+          <p>Earthwide Scientific Conferences is an international platform dedicated to advancing scientific research, innovation, and academic excellence. We bring together researchers, healthcare professionals, engineers, academicians, and industry experts to exchange knowledge, present groundbreaking discoveries, and foster global collaborations across medical and engineering disciplines.</p>
+          <a href="#" class="btn btn-dark" onclick="navigate('about');return false;">Read More About Us</a>
+        </div>
+        <div class="about-preview-visual reveal reveal-delay-2">
+          <div class="about-visual-grid"></div>
+          <div class="about-visual-text">"Where discovery meets collaboration across every continent."</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Upcoming Conferences -->
+  <section class="section-pad" style="background:var(--cream);">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">Conferences</div>
+        <h2 class="section-title">Upcoming <em>Conferences</em></h2>
+      </div>
+      <div class="conf-grid">
+        ${conferenceCards.slice(0,4).map((c,i) => confCardHTML(c, i)).join('')}
+      </div>
+      <div style="text-align:center;margin-top:3rem;" class="reveal">
+        <a href="#" class="btn btn-dark" onclick="navigate('conferences');return false;">View All Conferences</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Webinars -->
+  <section class="section-pad" style="background:var(--white);">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">Webinars</div>
+        <h2 class="section-title">Upcoming Scientific <em>Webinars</em></h2>
+      </div>
+      <div class="web-grid">
+        ${webinarData.map((w,i) => webCardHTML(w, i)).join('')}
+      </div>
+      <div style="text-align:center;margin-top:3rem;display:flex;gap:1rem;justify-content:center;" class="reveal">
+        <a href="#" class="btn btn-primary" onclick="navigate('webinars');return false;">Join Webinar</a>
+        <a href="#" class="btn btn-dark" onclick="navigate('contact');return false;">Register</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="section-pad section-dark">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">Why Choose Us</div>
+        <h2 class="section-title">The Earthwide <em>Advantage</em></h2>
+      </div>
+      <div class="why-grid">
+        ${whyData.map((w,i) => `
+        <div class="why-card reveal reveal-delay-${i+1}">
+          <div class="why-card-num">0${i+1}</div>
+          <h4>${w.title}</h4>
+          <p>${w.desc}</p>
+        </div>`).join('')}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section section-pad">
+    <div class="container reveal">
+      <h2>Join Our Global<br>Scientific Community</h2>
+      <p>Be part of a worldwide network of researchers, scientists, healthcare professionals, and engineers driving innovation and scientific advancement.</p>
+      <a href="#" class="btn btn-gold" onclick="navigate('contact');return false;">Register Now</a>
+    </div>
+  </section>`;
+};
+
+// --- ABOUT PAGE ---
+pages.about = function() {
+  return `
+  <section style="padding-top:8rem;" class="section-pad">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">About Us</div>
+        <h2 class="section-title">About <em>Earthwide</em></h2>
+      </div>
+      <div style="max-width:760px;margin:0 auto;text-align:center;" class="reveal">
+        <p style="font-size:1.1rem;color:var(--text-muted);line-height:1.8;margin-bottom:2rem;">Earthwide Scientific Conferences is a globally focused scientific organization committed to promoting research excellence, innovation, and academic collaboration through international conferences and webinars.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad" style="background:var(--white);">
+    <div class="container">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;" class="reveal">
+        <div>
+          <div class="section-label" style="justify-content:flex-start;">Our Mission</div>
+          <h3 class="section-title" style="font-size:1.8rem;text-align:left;margin-bottom:1rem;">Facilitating Global <em>Collaboration</em></h3>
+          <p style="color:var(--text-muted);line-height:1.8;">To facilitate global scientific collaboration by creating platforms where researchers and professionals can share knowledge, present discoveries, and establish meaningful partnerships.</p>
+        </div>
+        <div>
+          <div class="section-label" style="justify-content:flex-start;">Our Vision</div>
+          <h3 class="section-title" style="font-size:1.8rem;text-align:left;margin-bottom:1rem;">A Leading <em>International</em> Force</h3>
+          <p style="color:var(--text-muted);line-height:1.8;">To become a leading international scientific conference organization recognized for advancing research, innovation, and interdisciplinary collaboration.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">Our Objectives</div>
+        <h2 class="section-title">What We <em>Stand For</em></h2>
+      </div>
+      <div style="max-width:700px;margin:0 auto;" class="reveal">
+        ${['Organize international scientific conferences.','Promote research dissemination across disciplines.','Encourage academic networking and partnerships.','Support interdisciplinary collaboration.','Foster innovation and scientific advancement.'].map((obj,i) => `
+        <div style="display:flex;align-items:flex-start;gap:1.2rem;padding:1.2rem 0;border-bottom:1px solid rgba(10,22,40,0.08);">
+          <span style="font-family:var(--serif);font-size:1.6rem;color:var(--teal);font-weight:300;line-height:1;">0${i+1}</span>
+          <p style="font-size:1.05rem;color:var(--text-dark);line-height:1.6;">${obj}</p>
+        </div>`).join('')}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad section-dark">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">Why Choose Us</div>
+        <h2 class="section-title">The Earthwide <em>Experience</em></h2>
+      </div>
+      <div class="why-grid">
+        ${['Global Scientific Community|Connect with researchers and professionals from around the world.','Expert Speakers|Learn from leading scientists, researchers, and industry experts.','International Networking|Build meaningful partnerships across borders and disciplines.','Research Visibility|Present your work to a global audience of peers and reviewers.','Professional Conference Experience|High-quality events with seamless organization and support.'].map((item,i) => {
+          const [t,d] = item.split('|');
+          return `<div class="why-card reveal reveal-delay-${i+1}"><div class="why-card-num">0${i+1}</div><h4>${t}</h4><p>${d}</p></div>`;
+        }).join('')}
+      </div>
+    </div>
+  </section>`;
+};
+
+// --- CONFERENCES PAGE ---
+pages.conferences = function() {
+  return `
+  <section style="padding-top:8rem;" class="section-pad">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">Conferences</div>
+        <h2 class="section-title">Our <em>Conferences</em></h2>
+      </div>
+      <div class="cat-tabs reveal" id="catTabs">
+        <button class="cat-tab active" onclick="filterCat('all',this)">All</button>
+        <button class="cat-tab" onclick="filterCat('medical',this)">Medical</button>
+        <button class="cat-tab" onclick="filterCat('engineering',this)">Engineering</button>
+      </div>
+      <div class="filter-bar reveal" id="filterBar">
+        <button class="filter-btn active" onclick="filterStatus('all',this)">All</button>
+        <button class="filter-btn" onclick="filterStatus('upcoming',this)">Upcoming</button>
+        <button class="filter-btn" onclick="filterStatus('online',this)">Online</button>
+        <button class="filter-btn" onclick="filterStatus('offline',this)">Offline</button>
+      </div>
+      <div class="conf-grid" id="confGrid">
+        ${conferenceCards.map((c,i) => confCardHTML(c, i)).join('')}
+      </div>
+    </div>
+  </section>`;
+};
+
+// --- WEBINARS PAGE ---
+pages.webinars = function() {
+  return `
+  <section style="padding-top:8rem;" class="section-pad">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">Webinars</div>
+        <h2 class="section-title">Scientific <em>Webinars</em></h2>
+      </div>
+      <p style="text-align:center;max-width:700px;margin:-2rem auto 3rem;color:var(--text-muted);font-size:1.05rem;line-height:1.7;" class="reveal">
+        Join our online academic sessions featuring expert speakers from around the world. 
+        Engage in live discussions, ask questions, and earn participation certificates.
+      </p>
+      <div class="web-grid">
+        ${webinarData.map((w,i) => webCardHTML(w, i)).join('')}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad" style="background:var(--white);">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">Features</div>
+        <h2 class="section-title">Webinar <em>Features</em></h2>
+      </div>
+      <div class="why-grid" style="max-width:900px;margin:0 auto;">
+        ${[
+          'Online Registration|Easy registration process with instant confirmation and calendar integration.',
+          'Live Interactive Sessions|Real-time presentations with screen sharing, polls, and interactive Q&A.',
+          'Expert Speakers|Learn from industry leaders, researchers, and academic professionals.',
+          'Q&A Discussions|Engage directly with speakers and fellow attendees during dedicated Q&A sessions.',
+          'Participation Certificates|Receive official digital certificates for your professional development records.',
+          'Zoom Integration Ready|Seamless virtual attendance from any device, anywhere in the world.',
+          'Recorded Sessions|Access to recorded webinars for registered participants who cannot attend live.',
+          'Global Audience|Network with researchers and professionals from diverse backgrounds worldwide.'
+        ].map((item,i) => {
+          const [t,d] = item.split('|');
+          return `<div class="why-card reveal reveal-delay-${Math.min(i+1,5)}" style="background:var(--cream);border-color:rgba(0,0,0,0.06);"><h4 style="color:var(--navy);">${t}</h4><p style="color:var(--text-muted);">${d}</p></div>`;
+        }).join('')}
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section section-pad">
+    <div class="container reveal">
+      <h2>Join Our Global<br>Scientific Community</h2>
+      <p>Connect with researchers, academicians, healthcare professionals, scientists, and engineers from around the world through our international conferences and webinars.</p>
+      <a href="#" class="btn btn-gold" onclick="navigate('registration');return false;">Register Now</a>
+    </div>
+  </section>`;
+};
+
+// --- FAQ PAGE ---
+pages.faq = function() {
+  return `
+  <section style="padding-top:8rem;" class="section-pad">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">FAQ</div>
+        <h2 class="section-title">Frequently Asked <em>Questions</em></h2>
+      </div>
+      <div class="faq-list reveal">
+        ${faqData.map((f,i) => `
+        <div class="faq-item" data-faq="${i}">
+          <button class="faq-question" onclick="toggleFAQ(${i})">
+            <span>${f.q}</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer"><p>${f.a}</p></div>
+        </div>`).join('')}
+      </div>
+    </div>
+  </section>`;
+};
+
+// --- CONTACT PAGE ---
+pages.contact = function() {
+  return `
+  <section style="padding-top:8rem;" class="section-pad">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">Contact</div>
+        <h2 class="section-title">Get In <em>Touch</em></h2>
+      </div>
+      <div class="contact-grid">
+        <form class="contact-form reveal" onsubmit="handleSubmit(event)">
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" placeholder="Your full name" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="your@email.com" required>
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" placeholder="Your message..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="align-self:flex-start;">Send Message</button>
+          <div id="formSuccess" style="display:none;color:var(--teal);font-weight:500;">Thank you! Your message has been sent.</div>
+        </form>
+        <div class="contact-info reveal reveal-delay-2">
+          <h3>Contact Information</h3>
+          <div class="contact-detail">
+            <div class="contact-detail-icon">&#9993;</div>
+            <div class="contact-detail-text">
+              <h4>Email</h4>
+              <p>info@earthwideconferences.com</p>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail-icon">&#9742;</div>
+            <div class="contact-detail-text">
+              <h4>Phone</h4>
+              <p>+1 XXX XXX XXXX</p>
+            </div>
+          </div>
+          <div class="social-links">
+            <a href="#" class="social-link" title="LinkedIn">in</a>
+            <a href="#" class="social-link" title="Facebook">f</a>
+            <a href="#" class="social-link" title="X / Twitter">&#120143;</a>
+            <a href="#" class="social-link" title="Instagram">&#9675;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>`;
+};
+
+// --- REGISTRATION PAGE ---
+pages.registration = function() {
+  return `
+  <section style="padding-top:8rem;" class="section-pad">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">Registration</div>
+        <h2 class="section-title">Conference <em>Registration</em></h2>
+      </div>
+
+      <!-- Conference Selection -->
+      <div class="conf-selector reveal">
+        <label for="conferenceSelect">Select Conference</label>
+        <select id="conferenceSelect" onchange="updateConferenceInfo()">
+          <option value="">-- Choose a Conference --</option>
+          ${conferenceCards.map((c, i) => `<option value="${i}">${c.title} — ${c.date} — ${c.location}</option>`).join('')}
+        </select>
+        <div class="conf-info" id="confInfo" style="display:none;"></div>
+      </div>
+
+      <!-- Registration Type Section -->
+      <div class="reg-section reveal">
+        <div class="reg-section-header">
+          <div class="section-icon">&#128100;</div>
+          <h3>Registration Type</h3>
+        </div>
+        <div class="reg-table-wrap">
+          <table class="reg-table">
+            <thead>
+              <tr>
+                <th>Registration Type</th>
+                <th>Early Bird<br><small style="opacity:0.7;font-weight:400;">Best Value</small></th>
+                <th>Standard</th>
+                <th>Final Registration</th>
+              </tr>
+            </thead>
+            <tbody id="regTypeBody">
+              <tr data-type="speaker-inperson" data-prices='{"early":649,"standard":849,"final":949}'>
+                <td><span class="type-label">Speaker (In Person)</span></td>
+                <td><label><input type="radio" name="regType" value="speaker-inperson-early" class="reg-radio" data-type="speaker-inperson" data-tier="early" data-price="649"><span class="price-label">$649</span></label></td>
+                <td><label><input type="radio" name="regType" value="speaker-inperson-standard" class="reg-radio" data-type="speaker-inperson" data-tier="standard" data-price="849"><span class="price-label">$849</span></label></td>
+                <td><label><input type="radio" name="regType" value="speaker-inperson-final" class="reg-radio" data-type="speaker-inperson" data-tier="final" data-price="949"><span class="price-label">$949</span></label></td>
+              </tr>
+              <tr data-type="package-a" data-prices='{"early":1089,"standard":1219,"final":1319}'>
+                <td><span class="type-label">Package A</span><br><small style="color:var(--text-muted);font-size:0.8rem;">Registration + 2 Nights</small></td>
+                <td><label><input type="radio" name="regType" value="package-a-early" class="reg-radio" data-type="package-a" data-tier="early" data-price="1089"><span class="price-label">$1,089</span></label></td>
+                <td><label><input type="radio" name="regType" value="package-a-standard" class="reg-radio" data-type="package-a" data-tier="standard" data-price="1219"><span class="price-label">$1,219</span></label></td>
+                <td><label><input type="radio" name="regType" value="package-a-final" class="reg-radio" data-type="package-a" data-tier="final" data-price="1319"><span class="price-label">$1,319</span></label></td>
+              </tr>
+              <tr data-type="package-b" data-prices='{"early":1279,"standard":1429,"final":1529}'>
+                <td><span class="type-label">Package B</span><br><small style="color:var(--text-muted);font-size:0.8rem;">Registration + 3 Nights</small></td>
+                <td><label><input type="radio" name="regType" value="package-b-early" class="reg-radio" data-type="package-b" data-tier="early" data-price="1279"><span class="price-label">$1,279</span></label></td>
+                <td><label><input type="radio" name="regType" value="package-b-standard" class="reg-radio" data-type="package-b" data-tier="standard" data-price="1429"><span class="price-label">$1,429</span></label></td>
+                <td><label><input type="radio" name="regType" value="package-b-final" class="reg-radio" data-type="package-b" data-tier="final" data-price="1529"><span class="price-label">$1,529</span></label></td>
+              </tr>
+              <tr data-type="speaker-virtual" data-prices='{"early":349,"standard":499,"final":599}'>
+                <td><span class="type-label">Speaker (Virtual)</span></td>
+                <td><label><input type="radio" name="regType" value="speaker-virtual-early" class="reg-radio" data-type="speaker-virtual" data-tier="early" data-price="349"><span class="price-label">$349</span></label></td>
+                <td><label><input type="radio" name="regType" value="speaker-virtual-standard" class="reg-radio" data-type="speaker-virtual" data-tier="standard" data-price="499"><span class="price-label">$499</span></label></td>
+                <td><label><input type="radio" name="regType" value="speaker-virtual-final" class="reg-radio" data-type="speaker-virtual" data-tier="final" data-price="599"><span class="price-label">$599</span></label></td>
+              </tr>
+              <tr data-type="delegate" data-prices='{"early":749,"standard":949,"final":1049}'>
+                <td><span class="type-label">Delegate</span></td>
+                <td><label><input type="radio" name="regType" value="delegate-early" class="reg-radio" data-type="delegate" data-tier="early" data-price="749"><span class="price-label">$749</span></label></td>
+                <td><label><input type="radio" name="regType" value="delegate-standard" class="reg-radio" data-type="delegate" data-tier="standard" data-price="949"><span class="price-label">$949</span></label></td>
+                <td><label><input type="radio" name="regType" value="delegate-final" class="reg-radio" data-type="delegate" data-tier="final" data-price="1049"><span class="price-label">$1,049</span></label></td>
+              </tr>
+              <tr data-type="poster-student" data-prices='{"early":449,"standard":649,"final":749}'>
+                <td><span class="type-label">Poster / Student</span></td>
+                <td><label><input type="radio" name="regType" value="poster-student-early" class="reg-radio" data-type="poster-student" data-tier="early" data-price="449"><span class="price-label">$449</span></label></td>
+                <td><label><input type="radio" name="regType" value="poster-student-standard" class="reg-radio" data-type="poster-student" data-tier="standard" data-price="649"><span class="price-label">$649</span></label></td>
+                <td><label><input type="radio" name="regType" value="poster-student-final" class="reg-radio" data-type="poster-student" data-tier="final" data-price="749"><span class="price-label">$749</span></label></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Sponsorship Section -->
+      <div class="reg-section reveal">
+        <div class="reg-section-header">
+          <div class="section-icon">&#11088;</div>
+          <h3>Sponsorship Opportunities</h3>
+        </div>
+        <div style="background:var(--white);padding:2rem;border:1px solid rgba(10,22,40,0.08);">
+          <div class="sponsor-options" id="sponsorOptions">
+            <label class="sponsor-option" data-sponsor="platinum" data-price="5999">
+              <input type="radio" name="sponsor" value="platinum" class="reg-radio" data-price="5999">
+              <span class="tier-name">Platinum</span>
+              <span class="tier-price">$5,999</span>
+            </label>
+            <label class="sponsor-option" data-sponsor="gold" data-price="4999">
+              <input type="radio" name="sponsor" value="gold" class="reg-radio" data-price="4999">
+              <span class="tier-name">Gold</span>
+              <span class="tier-price">$4,999</span>
+            </label>
+            <label class="sponsor-option" data-sponsor="silver" data-price="3999">
+              <input type="radio" name="sponsor" value="silver" class="reg-radio" data-price="3999">
+              <span class="tier-name">Silver</span>
+              <span class="tier-price">$3,999</span>
+            </label>
+            <label class="sponsor-option" data-sponsor="exhibitor" data-price="2999">
+              <input type="radio" name="sponsor" value="exhibitor" class="reg-radio" data-price="2999">
+              <span class="tier-name">Exhibitor</span>
+              <span class="tier-price">$2,999</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Accommodation Add-On Section -->
+      <div class="reg-section reveal">
+        <div class="reg-section-header">
+          <div class="section-icon">&#127968;</div>
+          <h3>Add-On: Accommodation</h3>
+        </div>
+        <div class="reg-table-wrap">
+          <table class="accom-table">
+            <thead>
+              <tr>
+                <th>Accommodation</th>
+                <th>Single Occupancy</th>
+                <th>Double Occupancy</th>
+                <th>Triple Occupancy</th>
+              </tr>
+            </thead>
+            <tbody id="accomBody">
+              <tr data-accom="1night">
+                <td><span class="type-label">For 1 Night</span></td>
+                <td><label><input type="radio" name="accom" value="1night-single" class="reg-radio" data-price="210"><span class="price-label">$210</span></label></td>
+                <td><label><input type="radio" name="accom" value="1night-double" class="reg-radio" data-price="230"><span class="price-label">$230</span></label></td>
+                <td><label><input type="radio" name="accom" value="1night-triple" class="reg-radio" data-price="260"><span class="price-label">$260</span></label></td>
+              </tr>
+              <tr data-accom="2nights">
+                <td><span class="type-label">For 2 Nights</span></td>
+                <td><label><input type="radio" name="accom" value="2nights-single" class="reg-radio" data-price="420"><span class="price-label">$420</span></label></td>
+                <td><label><input type="radio" name="accom" value="2nights-double" class="reg-radio" data-price="460"><span class="price-label">$460</span></label></td>
+                <td><label><input type="radio" name="accom" value="2nights-triple" class="reg-radio" data-price="520"><span class="price-label">$520</span></label></td>
+              </tr>
+              <tr data-accom="3nights">
+                <td><span class="type-label">For 3 Nights</span></td>
+                <td><label><input type="radio" name="accom" value="3nights-single" class="reg-radio" data-price="630"><span class="price-label">$630</span></label></td>
+                <td><label><input type="radio" name="accom" value="3nights-double" class="reg-radio" data-price="690"><span class="price-label">$690</span></label></td>
+                <td><label><input type="radio" name="accom" value="3nights-triple" class="reg-radio" data-price="780"><span class="price-label">$780</span></label></td>
+              </tr>
+              <tr data-accom="4nights">
+                <td><span class="type-label">For 4 Nights</span></td>
+                <td><label><input type="radio" name="accom" value="4nights-single" class="reg-radio" data-price="840"><span class="price-label">$840</span></label></td>
+                <td><label><input type="radio" name="accom" value="4nights-double" class="reg-radio" data-price="920"><span class="price-label">$920</span></label></td>
+                <td><label><input type="radio" name="accom" value="4nights-triple" class="reg-radio" data-price="1040"><span class="price-label">$1,040</span></label></td>
+              </tr>
+              <tr data-accom="accompanying">
+                <td><span class="type-label">Accompanying Person</span></td>
+                <td><label><input type="radio" name="accom" value="accompanying" class="reg-radio" data-price="299"><span class="price-label">$299</span></label></td>
+                <td colspan="2" style="color:var(--text-light);font-size:0.85rem;">—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Summary Panel -->
+      <div class="reg-summary reveal" id="regSummary">
+        <h3>Registration Summary</h3>
+        <div id="summaryContent">
+          <div class="summary-empty">Select your registration options to see the summary</div>
+        </div>
+        <div class="summary-note">
+          Note: A 3.5% processing fee will be added for all online/wire transfer payments.<br>
+          By proceeding you agree to the <a href="#" onclick="navigate('privacy');return false;">Privacy Policy</a>, <a href="#" onclick="navigate('terms');return false;">Terms and Conditions</a>, and <a href="#" onclick="navigate('terms');return false;">Cancellation Policy</a>.
+        </div>
+      </div>
+
+      <!-- Submit Button -->
+      <div class="reg-submit-area reveal">
+        <button type="button" class="reg-submit-btn" id="regSubmitBtn" disabled onclick="handleRegistration()">Register Now</button>
+        <p class="reg-terms">
+          Secure your spot today. Payment processing is encrypted and secure.
+        </p>
+      </div>
+    </div>
+  </section>`;
+};
+
+// --- TERMS PAGE ---
+pages.terms = function() {
+  return `
+  <section style="padding-top:8rem;" class="section-pad">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">Legal</div>
+        <h2 class="section-title">Terms & <em>Conditions</em></h2>
+      </div>
+      <div class="legal-content reveal">
+        <p class="last-updated">Last Updated: January 2027</p>
+        
+        <h2>Terms and Conditions</h2>
+        
+        <p>Welcome to Earthwide Scientific Conferences. By accessing or using our services, you agree to be bound by these Terms and Conditions. Please read them carefully.</p>
+        
+        <h3>1. Acceptance of Terms</h3>
+        <p>By registering for any conference, webinar, or service provided by Earthwide Scientific Conferences, you acknowledge that you have read, understood, and agree to be bound by these Terms and Conditions and our Privacy Policy.</p>
+        
+        <h3>2. Registration and Payment</h3>
+        <ul>
+          <li>All registrations are subject to availability and acceptance.</li>
+          <li>Registration fees must be paid in full at the time of registration unless otherwise agreed in writing.</li>
+          <li>Early bird, standard, and final registration rates are determined by the date of registration, not the date of payment.</li>
+          <li>All prices are in US Dollars unless otherwise specified.</li>
+        </ul>
+        
+        <h3>3. Cancellation and Refund Policy</h3>
+        <ul>
+          <li>Cancellations made 60 or more days before the event: Full refund minus a $100 administrative fee.</li>
+          <li>Cancellations made 30-59 days before the event: 50% refund.</li>
+          <li>Cancellations made less than 30 days before the event: No refund.</li>
+          <li>Substitutions of participants are permitted at any time with prior written notice.</li>
+          <li>Earthwide Scientific Conferences reserves the right to cancel or postpone any event due to unforeseen circumstances. In such cases, a full refund will be provided.</li>
+        </ul>
+        
+        <h3>4. Intellectual Property</h3>
+        <p>All materials provided at conferences, including but not limited to presentations, handouts, and digital content, are protected by copyright and other intellectual property laws. You may not reproduce, distribute, or create derivative works without explicit written permission.</p>
+        
+        <h3>5. Code of Conduct</h3>
+        <p>Participants are expected to conduct themselves professionally and respectfully. Harassment, discrimination, or disruptive behavior of any kind will not be tolerated and may result in removal from the event without refund.</p>
+        
+        <h3>6. Liability</h3>
+        <p>Earthwide Scientific Conferences shall not be liable for any direct, indirect, incidental, special, or consequential damages arising from your participation in our events or use of our services.</p>
+        
+        <h3>7. Privacy</h3>
+        <p>Your privacy is important to us. Please review our Privacy Policy, which also governs your visit to our website and attendance at our events.</p>
+        
+        <h3>8. Changes to Terms</h3>
+        <p>Earthwide Scientific Conferences reserves the right to modify these Terms and Conditions at any time. Changes will be effective immediately upon posting on our website. Your continued use of our services constitutes acceptance of the modified terms.</p>
+        
+        <h3>9. Contact Information</h3>
+        <p>If you have any questions about these Terms and Conditions, please contact us at info@earthwideconferences.com.</p>
+      </div>
+    </div>
+  </section>`;
+};
+
+// --- PRIVACY PAGE ---
+pages.privacy = function() {
+  return `
+  <section style="padding-top:8rem;" class="section-pad">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">Legal</div>
+        <h2 class="section-title">Privacy <em>Policy</em></h2>
+      </div>
+      <div class="legal-content reveal">
+        <p class="last-updated">Last Updated: January 2027</p>
+        
+        <h2>Privacy Policy</h2>
+        
+        <p>Earthwide Scientific Conferences is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our services.</p>
+        
+        <h3>1. Information We Collect</h3>
+        <p>We collect information that you provide directly to us, including:</p>
+        <ul>
+          <li>Name, email address, phone number, and mailing address</li>
+          <li>Professional information such as job title, organization, and area of research</li>
+          <li>Payment information (processed securely through third-party payment processors)</li>
+          <li>Registration preferences and conference selections</li>
+          <li>Communications and correspondence with us</li>
+        </ul>
+        
+        <h3>2. How We Use Your Information</h3>
+        <p>We use the information we collect to:</p>
+        <ul>
+          <li>Process registrations and payments for conferences and webinars</li>
+          <li>Send confirmations, updates, and event-related communications</li>
+          <li>Provide customer support and respond to inquiries</li>
+          <li>Share research materials, certificates, and post-event resources</li>
+          <li>Improve our services and develop new offerings</li>
+          <li>Comply with legal obligations</li>
+        </ul>
+        
+        <h3>3. Information Sharing</h3>
+        <p>We do not sell, trade, or rent your personal information to third parties. We may share your information only in the following circumstances:</p>
+        <ul>
+          <li>With conference sponsors and partners for event logistics (with your consent)</li>
+          <li>With service providers who assist in our operations (payment processors, email services)</li>
+          <li>To comply with legal requirements or protect our rights</li>
+          <li>In connection with a business transfer or acquisition</li>
+        </ul>
+        
+        <h3>4. Data Security</h3>
+        <p>We implement appropriate technical and organizational measures to protect your personal information against unauthorized access, alteration, disclosure, or destruction. However, no method of transmission over the Internet is 100% secure.</p>
+        
+        <h3>5. Your Rights</h3>
+        <p>Depending on your location, you may have the right to:</p>
+        <ul>
+          <li>Access the personal information we hold about you</li>
+          <li>Correct inaccurate or incomplete information</li>
+          <li>Request deletion of your personal information</li>
+          <li>Object to or restrict certain processing activities</li>
+          <li>Data portability</li>
+        </ul>
+        
+        <h3>6. Cookies and Tracking</h3>
+        <p>Our website may use cookies and similar tracking technologies to enhance your experience. You can control cookie settings through your browser preferences.</p>
+        
+        <h3>7. Third-Party Links</h3>
+        <p>Our website may contain links to third-party websites. We are not responsible for the privacy practices of these external sites. We encourage you to read their privacy policies.</p>
+        
+        <h3>8. Children's Privacy</h3>
+        <p>Our services are not intended for children under 16 years of age. We do not knowingly collect personal information from children.</p>
+        
+        <h3>9. Changes to This Policy</h3>
+        <p>We may update this Privacy Policy from time to time. We will notify you of any changes by posting the new policy on this page and updating the "Last Updated" date.</p>
+        
+        <h3>10. Contact Us</h3>
+        <p>If you have questions about this Privacy Policy or wish to exercise your rights, please contact us at info@earthwideconferences.com.</p>
+      </div>
+    </div>
+  </section>`;
+};
+
+// --- CONFERENCE DETAIL PAGE ---
+let currentConferenceId = null;
+let currentConfSection = 'home';
+
+function navigateConference(confId, section) {
+  currentConferenceId = confId;
+  currentConfSection = section || 'home';
+  const app = document.getElementById('app');
+  app.innerHTML = '<div class="page-enter">' + pages.conferenceDetail() + '</div>';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  setTimeout(initReveal, 100);
+  history.pushState(null, '', '#conference-' + confId + (section ? '-' + section : ''));
+}
+
+function switchConfSection(section) {
+  currentConfSection = section;
+  const app = document.getElementById('app');
+  app.innerHTML = '<div class="page-enter">' + pages.conferenceDetail() + '</div>';
+  // Scroll to section
+  setTimeout(() => {
+    const sectionEl = document.getElementById('conf-section-' + section);
+    if (sectionEl) {
+      const offset = 150;
+      const top = sectionEl.offsetTop - offset;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+  }, 100);
+  // Update active subnav
+  document.querySelectorAll('.conf-subnav-link').forEach(link => {
+    link.classList.toggle('active', link.dataset.section === section);
+  });
+}
+
+pages.conferenceDetail = function() {
+  const conf = conferenceDetails[currentConferenceId];
+  if (!conf) return '<section style="padding:10rem 2rem;text-align:center;"><h2>Conference not found</h2><p><a href="#" onclick="navigate(\'conferences\');return false;">Back to Conferences</a></p></section>';
+  
+  return `
+  <!-- Conference Hero -->
+  <section class="conf-detail-hero">
+    <div class="container">
+      <div class="conf-detail-badge">${conf.tag} Conference</div>
+      <h1>${conf.title}</h1>
+      <div class="conf-detail-meta">
+        <div class="conf-detail-meta-item">
+          <span class="icon">&#128197;</span>
+          <span>${conf.date}</span>
+        </div>
+        <div class="conf-detail-meta-item">
+          <span class="icon">&#128205;</span>
+          <span>${conf.location}</span>
+        </div>
+        <div class="conf-detail-meta-item">
+          <span class="icon">&#127970;</span>
+          <span>${conf.venue}</span>
+        </div>
+      </div>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+        <a href="#" class="btn btn-primary" onclick="navigate('registration');return false;">Register Now</a>
+        <a href="#" class="btn btn-outline" onclick="navigateConference('${conf.id}','home');return false;">Learn More</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Conference Sub-Navigation -->
+  <nav class="conf-subnav">
+    <div class="container">
+      <div class="conf-subnav-inner">
+        <a href="#" class="conf-subnav-link ${currentConfSection === 'home' ? 'active' : ''}" data-section="home" onclick="switchConfSection('home');return false;">Home</a>
+        <a href="#" class="conf-subnav-link ${currentConfSection === 'committee' ? 'active' : ''}" data-section="committee" onclick="switchConfSection('committee');return false;">Committee</a>
+        <a href="#" class="conf-subnav-link ${currentConfSection === 'speakers' ? 'active' : ''}" data-section="speakers" onclick="switchConfSection('speakers');return false;">Speakers</a>
+        <a href="#" class="conf-subnav-link ${currentConfSection === 'abstract' ? 'active' : ''}" data-section="abstract" onclick="switchConfSection('abstract');return false;">Abstract</a>
+        <a href="#" class="conf-subnav-link ${currentConfSection === 'registration' ? 'active' : ''}" data-section="registration" onclick="switchConfSection('registration');return false;">Registration</a>
+        <a href="#" class="conf-subnav-link ${currentConfSection === 'venue' ? 'active' : ''}" data-section="venue" onclick="switchConfSection('venue');return false;">Venue</a>
+        <a href="#" class="conf-subnav-link ${currentConfSection === 'info' ? 'active' : ''}" data-section="info" onclick="switchConfSection('info');return false;">Information</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Conference Sections -->
+  <div id="conf-section-home" class="conf-section">
+    <div class="container">
+      <h2>Conference Overview</h2>
+      <p>${conf.overview}</p>
+      <h3>Conference Highlights</h3>
+      <ul style="margin-left:1.5rem;margin-top:1rem;">
+        ${conf.highlights.map(h => `<li style="list-style:disc;color:var(--text-muted);margin-bottom:0.5rem;line-height:1.6;">${h}</li>`).join('')}
+      </ul>
+      <div style="margin-top:2rem;">
+        <a href="#" class="btn btn-primary" onclick="navigate('registration');return false;">Register for This Conference</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="conf-section-committee" class="conf-section">
+    <div class="container">
+      <h2>Organizing Committee</h2>
+      <p>Our conference is organized by a distinguished committee of experts dedicated to delivering an exceptional scientific experience.</p>
+      <div class="committee-grid">
+        ${conf.committee.map(member => `
+        <div class="committee-card">
+          <div class="committee-avatar">${member.initial}</div>
+          <h4>${member.name}</h4>
+          <div class="role">${member.role}</div>
+          <div class="org">${member.org}</div>
+        </div>`).join('')}
+      </div>
+    </div>
+  </div>
+
+  <div id="conf-section-speakers" class="conf-section">
+    <div class="container">
+      <h2>Featured Speakers</h2>
+      <p>Learn from world-renowned experts and thought leaders in the field.</p>
+      <div class="speaker-grid">
+        ${conf.speakers.map(speaker => `
+        <div class="speaker-card">
+          <div class="speaker-img">${speaker.initial}</div>
+          <div class="speaker-info">
+            <h4>${speaker.name}</h4>
+            <div class="title">${speaker.title} | ${speaker.org}</div>
+            <div class="topic">"${speaker.topic}"</div>
+          </div>
+        </div>`).join('')}
+      </div>
+    </div>
+  </div>
+
+  <div id="conf-section-abstract" class="conf-section">
+    <div class="container">
+      <h2>Abstract Submission</h2>
+      <p>Submit your research abstract for consideration. All submissions will be reviewed by our scientific committee.</p>
+      <div class="abstract-form">
+        <form onsubmit="handleAbstractSubmit(event)">
+          <div class="form-group">
+            <label>Corresponding Author Name</label>
+            <input type="text" required placeholder="Full name">
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" required placeholder="your@email.com">
+          </div>
+          <div class="form-group">
+            <label>Affiliation / Institution</label>
+            <input type="text" required placeholder="University or organization">
+          </div>
+          <div class="form-group">
+            <label>Abstract Title</label>
+            <input type="text" required placeholder="Title of your research">
+          </div>
+          <div class="form-group">
+            <label>Abstract Content</label>
+            <textarea required placeholder="Enter your abstract (max 500 words)"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Keywords (comma-separated)</label>
+            <input type="text" placeholder="keyword1, keyword2, keyword3">
+          </div>
+          <button type="submit" class="btn btn-primary">Submit Abstract</button>
+          <div id="abstractSuccess" style="display:none;color:var(--teal);font-weight:500;margin-top:1rem;">Abstract submitted successfully! We will review and contact you shortly.</div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div id="conf-section-registration" class="conf-section">
+    <div class="container">
+      <h2>Registration</h2>
+      <p>Secure your spot at ${conf.shortTitle}. Choose from the registration options below.</p>
+      <div style="margin-top:2rem;">
+        <a href="#" class="btn btn-primary btn-lg" onclick="navigate('registration');return false;" style="padding:1rem 2.5rem;font-size:1rem;">Proceed to Registration</a>
+      </div>
+      <div style="margin-top:3rem;">
+        <h3>Registration Categories</h3>
+        <div style="overflow-x:auto;margin-top:1rem;">
+          <table class="reg-table" style="min-width:600px;">
+            <thead>
+              <tr>
+                <th>Registration Type</th>
+                <th>Early Bird</th>
+                <th>Standard</th>
+                <th>Final</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Speaker (In Person)</td><td>$649</td><td>$849</td><td>$949</td></tr>
+              <tr><td>Speaker (Virtual)</td><td>$349</td><td>$499</td><td>$599</td></tr>
+              <tr><td>Delegate</td><td>$749</td><td>$949</td><td>$1,049</td></tr>
+              <tr><td>Poster / Student</td><td>$449</td><td>$649</td><td>$749</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="conf-section-venue" class="conf-section">
+    <div class="container">
+      <h2>Venue & Travel</h2>
+      <div class="venue-grid">
+        <div class="venue-map">
+          <div style="text-align:center;">
+            <div style="font-size:3rem;margin-bottom:1rem;">&#128205;</div>
+            <div>${conf.venue}</div>
+            <div>${conf.location}</div>
+          </div>
+        </div>
+        <div class="venue-details">
+          <h4>Venue Information</h4>
+          <p>${conf.venue} is a world-class facility equipped with state-of-the-art technology for conferences, exhibitions, and networking events.</p>
+          <h4>Accommodation</h4>
+          <p>Special rates have been arranged at partner hotels near the venue. Details will be provided upon registration.</p>
+          <h4>Transportation</h4>
+          <p>The venue is easily accessible by public transportation. Airport shuttle services will be available for registered attendees.</p>
+          <h4>Travel Guidance</h4>
+          <p>International attendees may require a visa. Invitation letters for visa applications can be requested during registration.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="conf-section-info" class="conf-section">
+    <div class="container">
+      <h2>Important Information</h2>
+      <h3>Key Dates</h3>
+      <div class="dates-list">
+        ${conf.dates.map(d => `
+        <div class="date-item">
+          <div class="date-badge">
+            <div class="month">${d.month}</div>
+            <div class="day">${d.day}</div>
+          </div>
+          <div class="date-content">
+            <h4>${d.title}</h4>
+            <p>${d.desc}</p>
+          </div>
+        </div>`).join('')}
+      </div>
+      <h3>Conference Guidelines</h3>
+      <ul style="margin-left:1.5rem;margin-top:1rem;">
+        <li style="list-style:disc;color:var(--text-muted);margin-bottom:0.5rem;line-height:1.6;">All presenters must register and confirm participation at least 2 weeks before the conference.</li>
+        <li style="list-style:disc;color:var(--text-muted);margin-bottom:0.5rem;line-height:1.6;">Presentations should be 15-20 minutes followed by 5 minutes for Q&A.</li>
+        <li style="list-style:disc;color:var(--text-muted);margin-bottom:0.5rem;line-height:1.6;">Poster sessions will be held during designated breaks.</li>
+        <li style="list-style:disc;color:var(--text-muted);margin-bottom:0.5rem;line-height:1.6;">Certificates will be distributed at the conclusion of the conference.</li>
+      </ul>
+      <h3>Visa Information</h3>
+      <p>International attendees requiring visas should apply well in advance. Official invitation letters can be requested during the registration process.</p>
+      <h3>Contact</h3>
+      <p>For questions about this conference, please contact us at <a href="mailto:info@earthwideconferences.com" style="color:var(--teal);">info@earthwideconferences.com</a></p>
+    </div>
+  </div>`;
+};
+
+// --- PAYMENT PAGE ---
+pages.payment = function() {
+  const data = window.paymentData;
+  if (!data) {
+    return `
+    <section class="payment-page section-pad">
+      <div class="container">
+        <div class="payment-container" style="text-align:center;">
+          <h2 style="color:var(--navy);margin-bottom:1rem;">No Registration Data Found</h2>
+          <p style="color:var(--text-muted);margin-bottom:2rem;">Please complete the registration form first.</p>
+          <a href="#" class="btn btn-primary" onclick="navigate('registration');return false;">Go to Registration</a>
+        </div>
+      </div>
+    </section>`;
+  }
+
+  // Calculate totals
+  let subtotal = data.type.price;
+  if (data.sponsor) subtotal += data.sponsor.price;
+  if (data.accom) subtotal += data.accom.price;
+  const processingFee = Math.round(subtotal * 0.035 * 100) / 100;
+  const total = subtotal + processingFee;
+
+  return `
+  <section class="payment-page section-pad">
+    <div class="container">
+      <div class="payment-container">
+        <div class="payment-header">
+          <h2>Secure Payment</h2>
+          <p>Complete your registration for ${data.conference.title}</p>
+        </div>
+
+        <div class="payment-summary">
+          <div class="payment-summary-row">
+            <span>Conference</span>
+            <span>${data.conference.title}</span>
+          </div>
+          <div class="payment-summary-row">
+            <span>Registration Type</span>
+            <span>${data.type.name} (${data.type.tier})</span>
+          </div>
+          ${data.sponsor ? `<div class="payment-summary-row"><span>Sponsorship</span><span>${data.sponsor.name}</span></div>` : ''}
+          ${data.accom ? `<div class="payment-summary-row"><span>Accommodation</span><span>${data.accom.name}</span></div>` : ''}
+          <div class="payment-summary-row">
+            <span>Subtotal</span>
+            <span>$${subtotal.toLocaleString()}</span>
+          </div>
+          <div class="payment-summary-row">
+            <span>Processing Fee (3.5%)</span>
+            <span>$${processingFee.toLocaleString()}</span>
+          </div>
+          <div class="payment-summary-row total">
+            <span>Total Amount</span>
+            <span>$${total.toLocaleString()}</span>
+          </div>
+        </div>
+
+        <form class="payment-form" onsubmit="handlePayment(event)">
+          <h3 style="font-size:1.2rem;color:var(--navy);margin-bottom:1.5rem;">Payment Information</h3>
+          
+          <div class="form-group">
+            <label>Cardholder Name</label>
+            <input type="text" required placeholder="Full name as on card">
+          </div>
+
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" required placeholder="your@email.com">
+          </div>
+
+          <div class="form-group">
+            <label>Card Number</label>
+            <input type="text" required placeholder="1234 5678 9012 3456" maxlength="19">
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Expiry Date</label>
+              <input type="text" required placeholder="MM/YY" maxlength="5">
+            </div>
+            <div class="form-group">
+              <label>CVV</label>
+              <input type="text" required placeholder="123" maxlength="4">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Billing Address</label>
+            <input type="text" required placeholder="Street address">
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>City</label>
+              <input type="text" required placeholder="City">
+            </div>
+            <div class="form-group">
+              <label>Postal Code</label>
+              <input type="text" required placeholder="12345">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Country</label>
+            <input type="text" required placeholder="Country">
+          </div>
+
+          <button type="submit" class="payment-submit">Pay $${total.toLocaleString()}</button>
+        </form>
+
+        <div class="payment-secure">
+          <span>&#128274;</span> Your payment information is encrypted and secure.
+        </div>
+
+        <div id="paymentSuccess" style="display:none;margin-top:2rem;padding:1.5rem;background:rgba(13,115,119,0.1);border-left:3px solid var(--teal);border-radius:2px;">
+          <h3 style="color:var(--teal);margin-bottom:0.5rem;">Payment Successful!</h3>
+          <p style="color:var(--text-muted);font-size:0.95rem;">Thank you for your registration. A confirmation email has been sent to your email address. We look forward to seeing you at the conference!</p>
+        </div>
+      </div>
+    </div>
+  </section>`;
+};
+
+function handlePayment(e) {
+  e.preventDefault();
+  
+  // Hide form, show success
+  e.target.style.display = 'none';
+  document.querySelector('.payment-summary').style.display = 'none';
+  document.getElementById('paymentSuccess').style.display = 'block';
+  
+  // Clear payment data
+  window.paymentData = null;
+  
+  // Scroll to success message
+  setTimeout(() => {
+    document.getElementById('paymentSuccess').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, 100);
+}
+
+function handleAbstractSubmit(e) {
+  e.preventDefault();
+  document.getElementById('abstractSuccess').style.display = 'block';
+  e.target.reset();
+  setTimeout(() => { document.getElementById('abstractSuccess').style.display = 'none'; }, 5000);
+}
+
+// Registration form handling
+let regSelection = { conference: null, type: null, sponsor: null, accom: null };
+
+function initRegistrationForm() {
+  // Registration type radios
+  document.querySelectorAll('input[name="regType"]').forEach(radio => {
+    radio.addEventListener('change', function() {
+      // Remove selected class from all rows
+      document.querySelectorAll('#regTypeBody tr').forEach(tr => tr.classList.remove('row-selected'));
+      // Add selected class to parent row
+      this.closest('tr').classList.add('row-selected');
+      // Update selection
+      regSelection.type = {
+        name: this.closest('tr').querySelector('.type-label').textContent,
+        tier: this.dataset.tier,
+        price: parseInt(this.dataset.price)
+      };
+      updateSummary();
+    });
+  });
+
+  // Sponsor radios
+  document.querySelectorAll('input[name="sponsor"]').forEach(radio => {
+    radio.addEventListener('change', function() {
+      // Remove selected class from all options
+      document.querySelectorAll('.sponsor-option').forEach(opt => opt.classList.remove('selected'));
+      // Add selected class to parent label
+      this.closest('.sponsor-option').classList.add('selected');
+      // Update selection
+      regSelection.sponsor = {
+        name: this.value.charAt(0).toUpperCase() + this.value.slice(1),
+        price: parseInt(this.dataset.price)
+      };
+      updateSummary();
+    });
+  });
+
+  // Accommodation radios
+  document.querySelectorAll('input[name="accom"]').forEach(radio => {
+    radio.addEventListener('change', function() {
+      // Remove selected class from all rows
+      document.querySelectorAll('#accomBody tr').forEach(tr => tr.classList.remove('row-selected'));
+      // Add selected class to parent row
+      this.closest('tr').classList.add('row-selected');
+      // Update selection
+      const accomLabel = this.closest('tr').querySelector('.type-label').textContent;
+      const occType = this.value.includes('single') ? 'Single' : this.value.includes('double') ? 'Double' : this.value.includes('triple') ? 'Triple' : '';
+      regSelection.accom = {
+        name: accomLabel + (occType ? ' (' + occType + ')' : ''),
+        price: parseInt(this.dataset.price)
+      };
+      updateSummary();
+    });
+  });
+}
+
+function updateConferenceInfo() {
+  const select = document.getElementById('conferenceSelect');
+  const infoDiv = document.getElementById('confInfo');
+  const idx = select.value;
+  
+  if (idx === '') {
+    infoDiv.style.display = 'none';
+    regSelection.conference = null;
+  } else {
+    const conf = conferenceCards[parseInt(idx)];
+    infoDiv.innerHTML = `<strong>${conf.title}</strong><br>${conf.date} | ${conf.location}`;
+    infoDiv.style.display = 'block';
+    regSelection.conference = {
+      title: conf.title,
+      date: conf.date,
+      location: conf.location
+    };
+  }
+  updateSummary();
+}
+
+function updateSummary() {
+  const summaryContent = document.getElementById('summaryContent');
+  const submitBtn = document.getElementById('regSubmitBtn');
+  
+  let html = '';
+  let subtotal = 0;
+  let hasSelection = false;
+
+  if (regSelection.conference) {
+    hasSelection = true;
+    html += `<div class="summary-row">
+      <span class="summary-label">${regSelection.conference.title}</span>
+      <span class="summary-value" style="font-size:0.85rem;">${regSelection.conference.date}</span>
+    </div>`;
+  }
+
+  if (regSelection.type) {
+    hasSelection = true;
+    html += `<div class="summary-row">
+      <span class="summary-label">${regSelection.type.name} (${regSelection.type.tier})</span>
+      <span class="summary-value">$${regSelection.type.price.toLocaleString()}</span>
+    </div>`;
+    subtotal += regSelection.type.price;
+  }
+
+  if (regSelection.sponsor) {
+    hasSelection = true;
+    html += `<div class="summary-row">
+      <span class="summary-label">${regSelection.sponsor.name} Sponsor</span>
+      <span class="summary-value">$${regSelection.sponsor.price.toLocaleString()}</span>
+    </div>`;
+    subtotal += regSelection.sponsor.price;
+  }
+
+  if (regSelection.accom) {
+    hasSelection = true;
+    html += `<div class="summary-row">
+      <span class="summary-label">${regSelection.accom.name}</span>
+      <span class="summary-value">$${regSelection.accom.price.toLocaleString()}</span>
+    </div>`;
+    subtotal += regSelection.accom.price;
+  }
+
+  if (!hasSelection) {
+    summaryContent.innerHTML = '<div class="summary-empty">Select your registration options to see the summary</div>';
+    submitBtn.disabled = true;
+    return;
+  }
+
+  const processingFee = Math.round(subtotal * 0.035 * 100) / 100;
+  const total = subtotal + processingFee;
+
+  html += `<div class="summary-row">
+    <span class="summary-label">Processing Fee (3.5%)</span>
+    <span class="summary-value">$${processingFee.toLocaleString()}</span>
+  </div>`;
+  
+  html += `<div class="summary-total">
+    <span class="summary-label">Total</span>
+    <span class="summary-value">$${total.toLocaleString()}</span>
+  </div>`;
+
+  summaryContent.innerHTML = html;
+  submitBtn.disabled = !regSelection.conference || !regSelection.type;
+}
+
+function handleRegistration() {
+  if (!regSelection.conference) {
+    alert('Please select a conference.');
+    return;
+  }
+  if (!regSelection.type) {
+    alert('Please select a registration type.');
+    return;
+  }
+  
+  // Store selection in session for payment page
+  window.paymentData = {
+    conference: regSelection.conference,
+    type: regSelection.type,
+    sponsor: regSelection.sponsor,
+    accom: regSelection.accom,
+    timestamp: new Date().toISOString()
+  };
+  
+  console.log('Proceeding to payment:', window.paymentData);
+  
+  // Navigate to payment page
+  navigate('payment');
+}
+
+function handleSubmit(e) {
+  e.preventDefault();
+  document.getElementById('formSuccess').style.display = 'block';
+  e.target.reset();
+  setTimeout(() => { document.getElementById('formSuccess').style.display = 'none'; }, 4000);
+}
+
+function toggleFAQ(i) {
+  const item = document.querySelector(`[data-faq="${i}"]`);
+  item.classList.toggle('open');
+}
+function initFAQ() {
+  // FAQ is initialized via onclick handlers
+}
+
+// Conference filter
+let activeCat = 'all', activeStatus = 'all';
+function filterCat(cat, btn) {
+  activeCat = cat;
+  document.querySelectorAll('.cat-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderConfGrid();
+}
+function filterStatus(status, btn) {
+  activeStatus = status;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderConfGrid();
+}
+function renderConfGrid() {
+  const grid = document.getElementById('confGrid');
+  if (!grid) return;
+  const filtered = conferenceCards.filter(c => {
+    const catMatch = activeCat === 'all' || c.cat === activeCat;
+    const statusMatch = activeStatus === 'all' || c.status === activeStatus;
+    return catMatch && statusMatch;
+  });
+  grid.innerHTML = filtered.map((c,i) => confCardHTML(c,i)).join('');
+}
+
+// === INIT ===
+
+// --- DATA ---
+const conferenceCards = [
+  { title: 'International Conference on Gynecology and Women\'s Health 2027', date: 'March 18\u201320, 2027', sortDate: '2027-03-18', location: 'Singapore', cat: 'medical', status: 'offline', tag: 'Medical' },
+  { title: 'World Conference on Cancer Research and Oncology 2027', date: 'May 13\u201315, 2027', sortDate: '2027-05-13', location: 'London, United Kingdom', cat: 'medical', status: 'offline', tag: 'Medical' },
+  { title: 'International Conference on Biomaterials and Tissue Engineering 2027', date: 'July 22\u201324, 2027', sortDate: '2027-07-22', location: 'Boston, USA', cat: 'medical', status: 'offline', tag: 'Medical' },
+  { title: 'Global Summit on Quantum Computing and Emerging Technologies 2027', date: 'September 16\u201318, 2027', sortDate: '2027-09-16', location: 'Zurich, Switzerland', cat: 'engineering', status: 'offline', tag: 'Engineering' },
+  { title: 'International Conference on Artificial Intelligence and Robotics Engineering 2027', date: 'November 11\u201313, 2027', sortDate: '2027-11-11', location: 'Tokyo, Japan', cat: 'engineering', status: 'offline', tag: 'Engineering' },
+];
+
+// Sort conferences by date
+conferenceCards.sort((a, b) => new Date(a.sortDate) - new Date(b.sortDate));
+
+// Detailed conference data for individual pages
+const conferenceDetails = {
+  'gynecology-2027': {
+    id: 'gynecology-2027',
+    title: 'International Conference on Gynecology and Women\'s Health 2027',
+    shortTitle: 'Gynecology & Women\'s Health 2027',
+    date: 'March 18–20, 2027',
+    location: 'Singapore',
+    venue: 'Marina Bay Sands Expo and Convention Centre',
+    tag: 'Medical',
+    overview: 'Join leading experts in gynecology and women\'s health for three days of cutting-edge research presentations, clinical updates, and collaborative discussions. This conference covers the latest advances in reproductive health, minimally invasive surgery, oncology, and patient care.',
+    highlights: [
+      'Keynote presentations from world-renowned gynecologists',
+      'Interactive workshops on surgical techniques',
+      'Panel discussions on women\'s health policy',
+      'Networking opportunities with global experts',
+      'Research paper presentations and poster sessions'
+    ],
+    committee: [
+      { name: 'Dr. Sarah Chen', role: 'Conference Chair', org: 'National University of Singapore', initial: 'SC' },
+      { name: 'Prof. Maria Rodriguez', role: 'Scientific Committee', org: 'Harvard Medical School', initial: 'MR' },
+      { name: 'Dr. Aisha Patel', role: 'Organizing Chair', org: 'Royal Women\'s Hospital, Melbourne', initial: 'AP' },
+      { name: 'Prof. James Wilson', role: 'Advisory Board', org: 'Johns Hopkins University', initial: 'JW' }
+    ],
+    speakers: [
+      { name: 'Prof. Elizabeth Thompson', title: 'Keynote Speaker', org: 'Oxford University', topic: 'Future of Minimally Invasive Gynecological Surgery', initial: 'ET' },
+      { name: 'Dr. Yuki Tanaka', title: 'Invited Speaker', org: 'Tokyo Medical Center', topic: 'Advances in Reproductive Endocrinology', initial: 'YT' },
+      { name: 'Dr. Fatima Al-Hassan', title: 'Session Speaker', org: 'King Saud University', topic: 'Cervical Cancer Prevention Strategies', initial: 'FH' }
+    ],
+    dates: [
+      { month: 'Jan', day: '15', title: 'Abstract Submission Deadline', desc: 'Submit your research abstracts for consideration' },
+      { month: 'Feb', day: '28', title: 'Early Bird Registration Ends', desc: 'Secure your spot at discounted rates' },
+      { month: 'Mar', day: '18', title: 'Conference Begins', desc: 'Opening ceremony and keynote sessions' },
+      { month: 'Mar', day: '20', title: 'Conference Concludes', desc: 'Closing remarks and certificate distribution' }
+    ]
+  },
+  'cancer-2027': {
+    id: 'cancer-2027',
+    title: 'World Conference on Cancer Research and Oncology 2027',
+    shortTitle: 'Cancer Research & Oncology 2027',
+    date: 'May 13–15, 2027',
+    location: 'London, United Kingdom',
+    venue: 'ExCeL London',
+    tag: 'Medical',
+    overview: 'The World Conference on Cancer Research brings together oncologists, researchers, and healthcare professionals to explore breakthroughs in cancer treatment, immunotherapy, precision medicine, and patient outcomes. Discover the latest innovations shaping the future of oncology.',
+    highlights: [
+      'Cutting-edge research on immunotherapy and targeted treatments',
+      'Clinical trial updates and results',
+      'Precision medicine and genomic approaches',
+      'Survivorship and quality of life sessions',
+      'Industry exhibitions featuring latest technologies'
+    ],
+    committee: [
+      { name: 'Prof. Richard Bennett', role: 'Conference Chair', org: 'University College London', initial: 'RB' },
+      { name: 'Dr. Lisa Park', role: 'Scientific Committee', org: 'MD Anderson Cancer Center', initial: 'LP' },
+      { name: 'Prof. Hans Mueller', role: 'Organizing Chair', org: 'German Cancer Research Center', initial: 'HM' },
+      { name: 'Dr. Priya Sharma', role: 'Advisory Board', org: 'Tata Memorial Centre', initial: 'PS' }
+    ],
+    speakers: [
+      { name: 'Prof. Michael Stevens', title: 'Keynote Speaker', org: 'Memorial Sloan Kettering', topic: 'Next-Generation Immunotherapy Approaches', initial: 'MS' },
+      { name: 'Dr. Anna Kowalski', title: 'Invited Speaker', org: 'Institut Curie, Paris', topic: 'Precision Oncology: From Bench to Bedside', initial: 'AK' },
+      { name: 'Dr. David Okafor', title: 'Session Speaker', org: 'University of Cape Town', topic: 'Cancer Disparities in Global Health', initial: 'DO' }
+    ],
+    dates: [
+      { month: 'Feb', day: '01', title: 'Abstract Submission Deadline', desc: 'Submit your research abstracts for consideration' },
+      { month: 'Mar', day: '31', title: 'Early Bird Registration Ends', desc: 'Secure your spot at discounted rates' },
+      { month: 'May', day: '13', title: 'Conference Begins', desc: 'Opening ceremony and keynote sessions' },
+      { month: 'May', day: '15', title: 'Conference Concludes', desc: 'Closing remarks and certificate distribution' }
+    ]
+  },
+  'biomaterials-2027': {
+    id: 'biomaterials-2027',
+    title: 'International Conference on Biomaterials and Tissue Engineering 2027',
+    shortTitle: 'Biomaterials & Tissue Engineering 2027',
+    date: 'July 22–24, 2027',
+    location: 'Boston, USA',
+    venue: 'Boston Convention and Exhibition Center',
+    tag: 'Medical',
+    overview: 'Explore the frontier of regenerative medicine and biomaterials science. This conference showcases innovations in tissue engineering, 3D bioprinting, smart biomaterials, and clinical applications that are transforming patient care and medical device development.',
+    highlights: [
+      '3D bioprinting and organ-on-chip technologies',
+      'Smart and responsive biomaterials',
+      'Stem cell applications in tissue regeneration',
+      'Regulatory pathways for biomaterial products',
+      'Industry-academia collaboration sessions'
+    ],
+    committee: [
+      { name: 'Prof. Jennifer Liu', role: 'Conference Chair', org: 'MIT', initial: 'JL' },
+      { name: 'Dr. Robert Kim', role: 'Scientific Committee', org: 'Stanford University', initial: 'RK' },
+      { name: 'Prof. Emma Watson', role: 'Organizing Chair', org: 'University of Cambridge', initial: 'EW' },
+      { name: 'Dr. Carlos Mendez', role: 'Advisory Board', org: 'Mayo Clinic', initial: 'CM' }
+    ],
+    speakers: [
+      { name: 'Prof. Anthony Atala', title: 'Keynote Speaker', org: 'Wake Forest Institute', topic: 'Regenerative Medicine: Current State and Future Directions', initial: 'AA' },
+      { name: 'Dr. Sophie Martin', title: 'Invited Speaker', org: 'ETH Zurich', topic: '4D Printing of Smart Biomaterials', initial: 'SM' },
+      { name: 'Dr. Kenji Yamamoto', title: 'Session Speaker', org: 'Kyoto University', topic: 'Organoid Technology and Applications', initial: 'KY' }
+    ],
+    dates: [
+      { month: 'Apr', day: '15', title: 'Abstract Submission Deadline', desc: 'Submit your research abstracts for consideration' },
+      { month: 'Jun', day: '01', title: 'Early Bird Registration Ends', desc: 'Secure your spot at discounted rates' },
+      { month: 'Jul', day: '22', title: 'Conference Begins', desc: 'Opening ceremony and keynote sessions' },
+      { month: 'Jul', day: '24', title: 'Conference Concludes', desc: 'Closing remarks and certificate distribution' }
+    ]
+  },
+  'quantum-2027': {
+    id: 'quantum-2027',
+    title: 'Global Summit on Quantum Computing and Emerging Technologies 2027',
+    shortTitle: 'Quantum Computing & Emerging Tech 2027',
+    date: 'September 16–18, 2027',
+    location: 'Zurich, Switzerland',
+    venue: 'Zurich Convention Center',
+    tag: 'Engineering',
+    overview: 'The Global Summit on Quantum Computing brings together physicists, engineers, computer scientists, and industry leaders to explore the quantum revolution. From quantum algorithms to practical applications, discover how quantum technologies are reshaping industries.',
+    highlights: [
+      'Quantum computing hardware and architecture',
+      'Quantum algorithms and software development',
+      'Quantum cryptography and security',
+      'Industry applications and use cases',
+      'Hands-on quantum programming workshops'
+    ],
+    committee: [
+      { name: 'Prof. Andreas Weber', role: 'Conference Chair', org: 'ETH Zurich', initial: 'AW' },
+      { name: 'Dr. Michelle Zhang', role: 'Scientific Committee', org: 'IBM Quantum', initial: 'MZ' },
+      { name: 'Prof. Pierre Dubois', role: 'Organizing Chair', org: 'EPFL', initial: 'PD' },
+      { name: 'Dr. Rachel Green', role: 'Advisory Board', org: 'Google Quantum AI', initial: 'RG' }
+    ],
+    speakers: [
+      { name: 'Dr. Jay Gambetta', title: 'Keynote Speaker', org: 'IBM Research', topic: 'The Road to Quantum Advantage', initial: 'JG' },
+      { name: 'Prof. Preskill John', title: 'Invited Speaker', org: 'Caltech', topic: 'Quantum Error Correction: Progress and Challenges', initial: 'PJ' },
+      { name: 'Dr. Li Wei', title: 'Session Speaker', org: 'Alibaba DAMO Academy', topic: 'Quantum Machine Learning Applications', initial: 'LW' }
+    ],
+    dates: [
+      { month: 'Jun', day: '01', title: 'Abstract Submission Deadline', desc: 'Submit your research abstracts for consideration' },
+      { month: 'Jul', day: '31', title: 'Early Bird Registration Ends', desc: 'Secure your spot at discounted rates' },
+      { month: 'Sep', day: '16', title: 'Conference Begins', desc: 'Opening ceremony and keynote sessions' },
+      { month: 'Sep', day: '18', title: 'Conference Concludes', desc: 'Closing remarks and certificate distribution' }
+    ]
+  },
+  'ai-robotics-2027': {
+    id: 'ai-robotics-2027',
+    title: 'International Conference on Artificial Intelligence and Robotics Engineering 2027',
+    shortTitle: 'AI & Robotics Engineering 2027',
+    date: 'November 11–13, 2027',
+    location: 'Tokyo, Japan',
+    venue: 'Tokyo Big Sight',
+    tag: 'Engineering',
+    overview: 'Join the forefront of AI and robotics innovation. This conference explores machine learning, autonomous systems, human-robot interaction, and the ethical implications of artificial intelligence. Connect with researchers and engineers shaping the future of intelligent systems.',
+    highlights: [
+      'Deep learning and neural network architectures',
+      'Autonomous robots and self-driving systems',
+      'Human-robot collaboration and interaction',
+      'AI ethics and responsible development',
+      'Robotics competitions and demonstrations'
+    ],
+    committee: [
+      { name: 'Prof. Hiroshi Tanaka', role: 'Conference Chair', org: 'University of Tokyo', initial: 'HT' },
+      { name: 'Dr. Sarah Johnson', role: 'Scientific Committee', org: 'Stanford AI Lab', initial: 'SJ' },
+      { name: 'Prof. Klaus Schmidt', role: 'Organizing Chair', org: 'TU Munich', initial: 'KS' },
+      { name: 'Dr. Mei Lin', role: 'Advisory Board', org: 'Tsinghua University', initial: 'ML' }
+    ],
+    speakers: [
+      { name: 'Dr. Fei-Fei Li', title: 'Keynote Speaker', org: 'Stanford University', topic: 'Human-Centered AI: Building Trustworthy Systems', initial: 'FL' },
+      { name: 'Prof. Daniela Rus', title: 'Invited Speaker', org: 'MIT CSAIL', topic: 'The Future of Autonomous Robotics', initial: 'DR' },
+      { name: 'Dr. Demis Hassabis', title: 'Session Speaker', org: 'DeepMind', topic: 'AI for Scientific Discovery', initial: 'DH' }
+    ],
+    dates: [
+      { month: 'Aug', day: '01', title: 'Abstract Submission Deadline', desc: 'Submit your research abstracts for consideration' },
+      { month: 'Sep', day: '30', title: 'Early Bird Registration Ends', desc: 'Secure your spot at discounted rates' },
+      { month: 'Nov', day: '11', title: 'Conference Begins', desc: 'Opening ceremony and keynote sessions' },
+      { month: 'Nov', day: '13', title: 'Conference Concludes', desc: 'Closing remarks and certificate distribution' }
+    ]
+  }
+};
+
+// Map conference cards to their detail IDs
+conferenceCards[0].detailId = 'gynecology-2027';
+conferenceCards[1].detailId = 'cancer-2027';
+conferenceCards[2].detailId = 'biomaterials-2027';
+conferenceCards[3].detailId = 'quantum-2027';
+conferenceCards[4].detailId = 'ai-robotics-2027';
+
+const webinarData = [
+  { 
+    title: 'AI Applications in Healthcare', 
+    speaker: 'Industry Expert', 
+    date: 'July 2027', 
+    location: 'Online',
+    description: 'Explore the latest innovations in artificial intelligence for medical diagnosis, treatment planning, and healthcare management. Learn how AI is transforming patient care and clinical decision-making.'
+  },
+  { 
+    title: 'Advances in Cancer Immunotherapy', 
+    speaker: 'Oncology Research Specialist', 
+    date: 'August 2027', 
+    location: 'Online',
+    description: 'Learn about emerging immunotherapy approaches and breakthroughs in cancer treatment. Discover how the immune system can be harnessed to fight cancer more effectively.'
+  },
+  { 
+    title: 'Future of Quantum Computing', 
+    speaker: 'Quantum Technology Expert', 
+    date: 'September 2027', 
+    location: 'Online',
+    description: 'Discover the next generation of computing technologies and their impact on science and industry. Understand quantum supremacy, applications, and the road ahead.'
+  },
+];
+
+const whyData = [
+  { title: 'International Exposure', desc: 'Present your research to a global audience of peers and experts.' },
+  { title: 'Global Networking', desc: 'Connect with researchers, scientists, and industry leaders worldwide.' },
+  { title: 'Research Presentation', desc: 'Share innovative findings and receive expert feedback.' },
+  { title: 'Academic Collaboration', desc: 'Build partnerships with international institutions and researchers.' },
+  { title: 'Professional Environment', desc: 'Experience high-quality scientific conferences and webinars.' },
+];
+
+const faqData = [
+  { q: 'What is the registration fee?', a: 'Registration fees vary by conference and participation category. Please check the specific conference page or contact us for detailed pricing information.' },
+  { q: 'Who can attend conferences?', a: 'Researchers, academicians, scientists, healthcare professionals, engineers, students, and industry experts are all welcome to attend our conferences.' },
+  { q: 'Do you provide certificates?', a: 'Yes, all registered participants receive participation certificates upon completion of the conference or webinar.' },
+  { q: 'Is online participation available?', a: 'Yes, selected conferences and webinars offer virtual participation options. Check individual event listings for availability.' },
+  { q: 'How can I submit research papers?', a: 'Authors can submit abstracts and research papers through the conference submission portal. Visit the specific conference page for submission guidelines and deadlines.' },
+];
+
+// --- CARD TEMPLATES ---
+function confCardHTML(c, i) {
+  return `
+  <div class="conf-card reveal reveal-delay-${Math.min(i+1,5)}" data-cat="${c.cat}" data-status="${c.status}">
+    <div class="conf-card-top"><span class="dot" style="width:5px;height:5px;background:var(--gold);border-radius:50%;display:inline-block;"></span> ${c.tag}</div>
+    <div class="conf-card-body">
+      <h3>${c.title}</h3>
+      <div class="conf-meta">
+        <span><span class="icon">&#128197;</span> ${c.date}</span>
+        <span><span class="icon">&#128205;</span> ${c.location}</span>
+      </div>
+    </div>
+    <div class="conf-card-actions">
+      <a href="#" class="btn btn-primary btn-sm" onclick="navigate('registration');return false;">Register</a>
+      <a href="#" class="btn btn-sm" style="color:var(--text-muted);border:1px solid rgba(0,0,0,0.1);" onclick="navigateConference('${c.detailId}');return false;">View Details</a>
+    </div>
+  </div>`;
+}
+
+function webCardHTML(w, i) {
+  return `
+  <div class="web-card reveal reveal-delay-${Math.min(i+1,3)}">
+    <div class="web-card-accent"></div>
+    <div class="web-card-body">
+      <h3>${w.title}</h3>
+      <p class="web-card-speaker">Speaker: ${w.speaker}</p>
+      <p class="web-card-date"><span style="color:var(--teal);">&#9679;</span> ${w.date} | ${w.location}</p>
+      ${w.description ? `<p style="font-size:0.9rem;color:var(--text-muted);line-height:1.6;margin-bottom:1rem;">${w.description}</p>` : ''}
+      <a href="#" class="btn btn-primary btn-sm" onclick="navigate('registration');return false;">Register</a>
+      <div class="web-features">
+        <div class="web-feature"><span class="check">&#10003;</span> Live Sessions</div>
+        <div class="web-feature"><span class="check">&#10003;</span> Q&A Discussions</div>
+        <div class="web-feature"><span class="check">&#10003;</span> Certificates</div>
+        <div class="web-feature"><span class="check">&#10003;</span> Zoom Integration</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+// --- BOOT ---
+(function init() {
+  const hash = location.hash.replace('#','') || 'home';
+  
+  // Check if it's a conference detail page
+  if (hash.startsWith('conference-')) {
+    const parts = hash.split('-');
+    // Format: conference-{id} or conference-{id}-{section}
+    // e.g., conference-gynecology-2027 or conference-gynecology-2027-home
+    const confId = parts[1] + '-' + parts[2]; // e.g., gynecology-2027
+    const section = parts[3] || 'home';
+    
+    if (conferenceDetails[confId]) {
+      navigateConference(confId, section);
+      return;
+    }
+  }
+  
+  navigate(pages[hash] ? hash : 'home');
+})();
+</script>
+</body>
+</html>
